@@ -1,0 +1,131 @@
+{
+  "config": {
+    "accumulation": 8,
+    "accumulation_rule": "official",
+    "batch_size": 2048,
+    "benchmark_steps": 20,
+    "benchmark_warmup": 5,
+    "binary_batches_per_epoch": 256,
+    "binary_epochs": 500,
+    "binary_eval_period": 4,
+    "binary_threshold": 0.5,
+    "checkpoint_seconds": 600,
+    "checkpoint_steps": 500,
+    "device": "auto",
+    "eval_batch_size": 2048,
+    "evaluation_shard_batches": 16,
+    "fanout": [
+      50,
+      50
+    ],
+    "gradient_clip": 1.0,
+    "learning_rate": 0.001,
+    "precision": "auto",
+    "profile": "adaptive",
+    "sampling_backend": "auto",
+    "seed": 42,
+    "source_timezone": "UTC",
+    "typology_epochs": 30,
+    "typology_patience": 5,
+    "warmup_epochs": 5,
+    "weight_decay": 1e-05,
+    "workers": "auto"
+  },
+  "config_sha256": "4ad678ff340c04a782b8b8fd849425eb9a0336e4766ce4b46f4704bec9073890",
+  "context_policy": "target_time_strict_past_v1",
+  "csv_path": "/content/drive/MyDrive/AML_DATA/SAML-D.csv",
+  "data_files": {
+    "context_features.json": {
+      "bytes": 6198,
+      "path": "data/context_features.json",
+      "sha256": "367a0260da53d08ce3df7cbeca8ecaccf9680c48672d7119b0f05ad2a4b14b23"
+    },
+    "dataset_manifest.json": {
+      "bytes": 1103,
+      "path": "data/dataset_manifest.json",
+      "sha256": "b2c5b8daf4ddbadd5738b9d24a78b07b2adbad600134735d818c7c55540376cf"
+    },
+    "split_manifest.json": {
+      "bytes": 2336,
+      "path": "data/split_manifest.json",
+      "sha256": "32bb70cdb75ad8272f68659979fd55c0e46f861fb6c24bd35e7c98ba31635463"
+    },
+    "splits/test.parquet": {
+      "bytes": 5403796,
+      "path": "data/splits/test.parquet",
+      "sha256": "3811063a3881e4f01ccaaf659ed216d77308b8047986b71338d52484c74154a0"
+    },
+    "splits/train.parquet": {
+      "bytes": 25174137,
+      "path": "data/splits/train.parquet",
+      "sha256": "b85cac094cabf775c7a22f09ece8449b103cdda8a98bffae82f99b0a38a58417"
+    },
+    "splits/val.parquet": {
+      "bytes": 5394579,
+      "path": "data/splits/val.parquet",
+      "sha256": "6b7e476a2265097dd3d898dee8014279816f9752b2aef3b1594d270d79e53726"
+    },
+    "type_schema.json": {
+      "bytes": 837,
+      "path": "data/type_schema.json",
+      "sha256": "d65c4f58cd597359ebb00ffd57dbca9439a8aa13bb3daed9f39175093f09f61b"
+    }
+  },
+  "download": false,
+  "environment": {
+    "cpu_budget": 48,
+    "cuda": [
+      "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+    ],
+    "packages": {
+      "kagglehub": "0.3.13",
+      "numpy": "2.2.6",
+      "pandas": "3.0.1",
+      "psutil": "7.2.2",
+      "pyarrow": "23.0.1",
+      "pyg-lib": null,
+      "torch": "2.14.1+cu130",
+      "torch-geometric": null,
+      "torch-scatter": null,
+      "torch-sparse": null
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "torch_cuda_build": "13.0"
+  },
+  "identity": {
+    "config_sha256": "4ad678ff340c04a782b8b8fd849425eb9a0336e4766ce4b46f4704bec9073890",
+    "context_features_sha256": "367a0260da53d08ce3df7cbeca8ecaccf9680c48672d7119b0f05ad2a4b14b23",
+    "context_policy": "target_time_strict_past_v1",
+    "dataset_sha256": "5b71ce2ea7b47fe6f19da1aa151776b04ec74560a852c2c077df91d20b8b4ef9",
+    "implementation_sha256": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+    "official_commit": "f88db9dc003a6f521a90631c4741541686043119",
+    "snapshot_ids": {
+      "test": "ae004a64d2f1eecaccda66e8928efedbceb6ef04b92ff596ef8a1be9836fb188",
+      "train": "ae004a64d2f1eecaccda66e8928efedbceb6ef04b92ff596ef8a1be9836fb188",
+      "val": "ae004a64d2f1eecaccda66e8928efedbceb6ef04b92ff596ef8a1be9836fb188"
+    },
+    "split_sha256": "ae34a8a86d29a364308b5ad5774443174a5f103f289bceb2e34f741efa7f54e2"
+  },
+  "implementation_sha256": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+  "kaggle_version": null,
+  "run_id": "samld-multi-fraudgt-strict-001",
+  "runtime": {
+    "backend": "numpy",
+    "batch_size": 512,
+    "device": "cuda:0",
+    "eval_batch_size": 512,
+    "eval_execution_batch_size": 512,
+    "execution_batch_size": 512,
+    "precision": "bf16",
+    "prefetch": 2,
+    "threads": 8,
+    "workers": 8
+  },
+  "runtime_preferences": [
+    "auto",
+    "auto",
+    "auto"
+  ],
+  "version": 2
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-fraudgt-saml-d"
+version = "0.2.0"
+requires-python = ">=3.11,<3.15"
+dependencies = ["numpy>=1.26", "pandas>=2.2", "pyarrow>=17", "PyYAML>=6", "torch>=2.5", "psutil>=5.9", "tzdata>=2024.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+kaggle = ["kagglehub>=0.3"]
+
+[project.scripts]
+multi-fraudgt = "multi_fraudgt.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
