@@ -1,0 +1,21 @@
+{
+  "files": {
+    "fraudgt/__init__.py": "9e6c189dbcaef566cb1d77b04739d35c22ba042cc825c42a8080db5b2b21f86b",
+    "fraudgt/__main__.py": "19f07de3d1765a6803d4332ab1e67346381236f7769f47640e73849922394790",
+    "fraudgt/batch.py": "16a2d0dea278f971efd24b77bf6791ef202dd918fb1e735359ccd914808ff4cc",
+    "fraudgt/cli.py": "86c192141e364b9edb5fd349b58bd51965f467689a9aba3c3263dd67e50043cb",
+    "fraudgt/config.py": "ce7c523fefb3137eda6ed99ce699d9a493eb4979fd56295ac761c32b08e176bd",
+    "fraudgt/data.py": "208d693428d400f7a9813ae66d6804035780e817b1e8dd79bf0cf3c48c3a3b60",
+    "fraudgt/evaluate.py": "d907724d539beb307451cdb61624e2cece3fcefcd12aa2e3731690a09ca76744",
+    "fraudgt/features.py": "abdc358a3ce9ea82b8c4d9685d88b8fa7a750fcdddf96364e8c02526fcdb8d33",
+    "fraudgt/model.py": "df23189c7d363b1e90cc6e25a133fd52f09a84ebe8f977c586c30e1b0e6fe352",
+    "fraudgt/runtime.py": "c02a3ac461266c0bd895fbdff8142480fcdcb899ecc10147b0777e200943ebee",
+    "fraudgt/sampler.py": "2f96de83209a671b44ca7ffe71a21af38190fedd911bc72f97c5bc596695a6ca",
+    "fraudgt/storage.py": "5edb2b7e963fe78f5d42bb864fc0e664e0ffbc5b6b6adefadadf882c54316493",
+    "fraudgt/train.py": "81416883a03b9c8398325699e749688f982210ef845069e8690458e78e7194aa",
+    "configs/part1.yaml": "7a0e411e4bff762297afca63aefeffe592192e133acad1289f1088b5df0a1c35",
+    "configs/upstream-small-hi-multi.yaml": "0a32dc1410b876a53191a00791b4efabacb7dde36281354c3db737604b66058f"
+  },
+  "head": null,
+  "sha256": "ca57bbf889c18da22ea002b6af58e141c43834a30ee03a418a9ff66f665eee6c"
+}

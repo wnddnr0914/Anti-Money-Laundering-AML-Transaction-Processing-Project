@@ -1,0 +1,302 @@
+{
+  "run_id": "ab315c99b57c2b42fa8a9e6a-B5",
+  "run_path": "runs/ab315c99b57c2b42fa8a9e6a-B5",
+  "variant": "B5",
+  "seed": 42,
+  "motif": false,
+  "vertex": false,
+  "config_hash": "120bc1eb2964ed2a733133e262bd7bcffbdfd3132e994912d622f7d505519032",
+  "feature_schema_sha256": "b8bb2648ea3da5a2bcfbef70c4c1bbc94ec17d98e683ab6bcf1b5881a3f91d10",
+  "status": "complete",
+  "identity": {
+    "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+    "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+    "source_sha256": "4fb405f77bc74c3f1cf38fc07a440327b824e561896dd71f2c21355d0732f6b3",
+    "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+    "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+    "config_hash": "120bc1eb2964ed2a733133e262bd7bcffbdfd3132e994912d622f7d505519032",
+    "feature_schema_sha256": "b8bb2648ea3da5a2bcfbef70c4c1bbc94ec17d98e683ab6bcf1b5881a3f91d10"
+  },
+  "finished_at": "2026-12-08T14:24:01.315196+00:00",
+  "mode": "full",
+  "split": {
+    "source_rows": 5078345,
+    "timestamp_basis": "UTC Unix seconds, original minute resolution",
+    "target_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "boundaries": {
+      "val_start": 1662562560,
+      "test_start": 1662693420
+    },
+    "splits": {
+      "train": {
+        "count": 3554957,
+        "ratio": 0.7000227436300606,
+        "min_timestamp": 1661990400,
+        "max_timestamp": 1662562500,
+        "positive_count": 2856,
+        "positive_rate": 0.0008033852448848186
+      },
+      "val": {
+        "count": 761749,
+        "ratio": 0.14999945848499857,
+        "min_timestamp": 1662562560,
+        "max_timestamp": 1662693360,
+        "positive_count": 760,
+        "positive_rate": 0.0009977039681049794
+      },
+      "test": {
+        "count": 761639,
+        "ratio": 0.14997779788494087,
+        "min_timestamp": 1662693420,
+        "max_timestamp": 1663517880,
+        "positive_count": 1561,
+        "positive_rate": 0.0020495274007764834
+      }
+    },
+    "sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0"
+  },
+  "best_epoch": 220,
+  "val_f1": 0.6103603603603603,
+  "test_metrics": {
+    "test_n": 761639,
+    "test_positive_n": 1561,
+    "TP": 1131,
+    "FP": 318,
+    "FN": 430,
+    "TN": 759760,
+    "precision": 0.7805383022774327,
+    "recall": 0.7245355541319667,
+    "F1": 0.7514950166112957,
+    "AP": 0.7408225857234545,
+    "threshold": 0.5,
+    "missing_metric_reason": null
+  },
+  "model_parameters": 243561,
+  "feature_schema": {
+    "path": "feature_schema.json",
+    "sha256": "7a9411ba0a6fc4605e725230448169bdb0fd819109ade0ef55b4fa574db6f8ed",
+    "size": 4278
+  },
+  "runtime": {
+    "diagnostics": {
+      "python": "3.13.16",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cpu_quota": null,
+      "cpu_quota_source": "/sys/fs/cgroup/cpu.max",
+      "effective_cores": 12,
+      "available_ram": 86447075328,
+      "shared_memory_free": 43708841984,
+      "local_disk_free": 252856193024,
+      "open_file_limit": 1048576,
+      "cuda_available": true,
+      "driver": "580.82.07",
+      "torch_cuda": "13.0",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "torch-geometric": "2.8.1",
+        "torch-scatter": "2.1.2",
+        "torch-sparse": "0.6.18",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pyarrow": "23.0.1",
+        "scikit-learn": "1.6.1",
+        "PyYAML": "6.0.4",
+        "psutil": "5.9.5"
+      },
+      "device": "cuda",
+      "graph_reduction_ok": true,
+      "pyg_extension_probe": true,
+      "pyg_setup_status": null,
+      "accelerator": "NVIDIA A100-SXM4-40GB",
+      "vram_total": 42405855232,
+      "vram_available": 41875341312,
+      "compute_capability": [
+        8,
+        0
+      ],
+      "output_readback_ok": true,
+      "previous_environment_changes": {}
+    },
+    "settings": {
+      "train": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2
+      },
+      "inference": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2
+      }
+    },
+    "measurements": {
+      "train": [
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": false,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.584040912999626,
+          "median_tx_per_second": 7285.734247377269,
+          "ram_bytes": 2964918272,
+          "vram_bytes": 1420667904
+        },
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": true,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.9313429190001443,
+          "median_tx_per_second": 7374.380007281143,
+          "ram_bytes": 2964918272,
+          "vram_bytes": 1421808640
+        }
+      ],
+      "inference": [
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": false,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.6300793140003407,
+          "median_tx_per_second": 10388.355418628315,
+          "ram_bytes": 2964918272,
+          "vram_bytes": 428833280
+        },
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": true,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.5601952189999793,
+          "median_tx_per_second": 6343.43109650825,
+          "ram_bytes": 2964918272,
+          "vram_bytes": 428833280
+        }
+      ]
+    },
+    "feature_seconds": {
+      "base_ports_s": 34.5615619670001
+    },
+    "current_settings": {
+      "train": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2
+      },
+      "inference": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2
+      }
+    },
+    "observed_peak": {
+      "ram_bytes": 2964918272,
+      "vram_bytes": 1589506560
+    },
+    "final_inference_settings": {
+      "workers": 8,
+      "microbatch": 512,
+      "pin_memory": false,
+      "prefetch": 2
+    }
+  },
+  "checkpoints": {
+    "best": {
+      "id": "best-000007040-1796706186349685040-7113b090",
+      "kind": "best",
+      "step": 7040,
+      "epoch": 219,
+      "next_batch": 256,
+      "created_at": "2026-12-08T05:03:06.376361+00:00",
+      "serial": 1796706186349685040,
+      "identity": {
+        "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+        "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+        "source_sha256": "4fb405f77bc74c3f1cf38fc07a440327b824e561896dd71f2c21355d0732f6b3",
+        "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+        "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+        "config_hash": "120bc1eb2964ed2a733133e262bd7bcffbdfd3132e994912d622f7d505519032",
+        "feature_schema_sha256": "b8bb2648ea3da5a2bcfbef70c4c1bbc94ec17d98e683ab6bcf1b5881a3f91d10"
+      },
+      "file": "best-000007040-1796706186349685040-7113b090.pt",
+      "sha256": "04b2f09c4e0305b17cf842c8458a6b963aed1e7b44a5aebc3d79e58a0e89e6c8",
+      "size": 3564502
+    },
+    "last": {
+      "id": "last-000016000-1796739657496002447-0bf3c22a",
+      "kind": "last",
+      "step": 16000,
+      "epoch": 500,
+      "next_batch": 0,
+      "created_at": "2026-12-08T14:20:57.522004+00:00",
+      "serial": 1796739657496002447,
+      "identity": {
+        "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+        "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+        "source_sha256": "4fb405f77bc74c3f1cf38fc07a440327b824e561896dd71f2c21355d0732f6b3",
+        "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+        "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+        "config_hash": "120bc1eb2964ed2a733133e262bd7bcffbdfd3132e994912d622f7d505519032",
+        "feature_schema_sha256": "b8bb2648ea3da5a2bcfbef70c4c1bbc94ec17d98e683ab6bcf1b5881a3f91d10"
+      },
+      "file": "last-000016000-1796739657496002447-0bf3c22a.pt",
+      "sha256": "964168493e943d670ab7c1e293b95300a1cfea8e2eec75e68105c2c79f427465",
+      "size": 3566998
+    },
+    "final": {
+      "id": "final-000016000-1796739657661170810-6551d18e",
+      "kind": "final",
+      "step": 16000,
+      "epoch": 500,
+      "next_batch": 0,
+      "created_at": "2026-12-08T14:20:57.687244+00:00",
+      "serial": 1796739657661170810,
+      "identity": {
+        "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+        "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+        "source_sha256": "4fb405f77bc74c3f1cf38fc07a440327b824e561896dd71f2c21355d0732f6b3",
+        "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+        "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+        "config_hash": "120bc1eb2964ed2a733133e262bd7bcffbdfd3132e994912d622f7d505519032",
+        "feature_schema_sha256": "b8bb2648ea3da5a2bcfbef70c4c1bbc94ec17d98e683ab6bcf1b5881a3f91d10"
+      },
+      "file": "final-000016000-1796739657661170810-6551d18e.pt",
+      "sha256": "7521e990d8998ed1ca486f5866946f2f0ad51dfe478bf281487e31240477cdf4",
+      "size": 3567347
+    }
+  },
+  "predictions": {
+    "path": "evaluation/test_predictions.parquet",
+    "sha256": "606d70046c716ed3ec59e83a92cbfd9e8d35a3596225db0733ea4cdaa615fd30",
+    "size": 7058378
+  },
+  "metrics": {
+    "path": "evaluation/test_metrics.json",
+    "sha256": "db17ec8dde88acb16f8be8f7c481a15707b4381f05864749039ae6a61a4872fd",
+    "size": 282
+  }
+}

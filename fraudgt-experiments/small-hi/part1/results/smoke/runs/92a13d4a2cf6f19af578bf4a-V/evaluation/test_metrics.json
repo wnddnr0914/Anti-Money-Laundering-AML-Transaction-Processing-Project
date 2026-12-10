@@ -1,0 +1,14 @@
+{
+  "test_n": 6,
+  "test_positive_n": 2,
+  "TP": 1,
+  "FP": 4,
+  "FN": 1,
+  "TN": 0,
+  "precision": 0.2,
+  "recall": 0.5,
+  "F1": 0.2857142857142857,
+  "AP": 0.41666666666666663,
+  "threshold": 0.5,
+  "missing_metric_reason": null
+}

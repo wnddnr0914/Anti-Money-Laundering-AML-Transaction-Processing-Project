@@ -1,0 +1,144 @@
+{
+  "diagnostics": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_quota": null,
+    "cpu_quota_source": "/sys/fs/cgroup/cpu.max",
+    "effective_cores": 12,
+    "available_ram": 85917589504,
+    "shared_memory_free": 43708841984,
+    "local_disk_free": 228882063360,
+    "open_file_limit": 1048576,
+    "cuda_available": true,
+    "driver": "580.82.07",
+    "torch_cuda": "13.0",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torch-geometric": "2.8.1",
+      "torch-scatter": "2.1.2",
+      "torch-sparse": "0.6.18",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "PyYAML": "6.0.4",
+      "psutil": "5.9.5"
+    },
+    "device": "cuda",
+    "graph_reduction_ok": true,
+    "pyg_extension_probe": true,
+    "pyg_setup_status": null,
+    "accelerator": "NVIDIA A100-SXM4-40GB",
+    "vram_total": 42405855232,
+    "vram_available": 41875341312,
+    "compute_capability": [
+      8,
+      0
+    ],
+    "output_readback_ok": true,
+    "previous_environment_changes": {}
+  },
+  "settings": {
+    "train": {
+      "workers": 8,
+      "microbatch": 512,
+      "pin_memory": true,
+      "prefetch": 2
+    },
+    "inference": {
+      "workers": 8,
+      "microbatch": 512,
+      "pin_memory": false,
+      "prefetch": 2
+    }
+  },
+  "measurements": {
+    "train": [
+      {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2,
+        "worker_and_first_read_seconds": 0.9381952039984753,
+        "median_tx_per_second": 6474.499846331426,
+        "ram_bytes": 3286790144,
+        "vram_bytes": 1449290240
+      },
+      {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": true,
+        "prefetch": 2,
+        "worker_and_first_read_seconds": 0.6542159529999481,
+        "median_tx_per_second": 7068.874644264293,
+        "ram_bytes": 3754930176,
+        "vram_bytes": 1449756160
+      }
+    ],
+    "inference": [
+      {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2,
+        "worker_and_first_read_seconds": 0.9861016649956582,
+        "median_tx_per_second": 5312.319653097862,
+        "ram_bytes": 3765284864,
+        "vram_bytes": 458311680
+      },
+      {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": true,
+        "prefetch": 2,
+        "worker_and_first_read_seconds": 0.6429751140021835,
+        "median_tx_per_second": 4731.113857598268,
+        "ram_bytes": 3765284864,
+        "vram_bytes": 458311680
+      }
+    ]
+  },
+  "feature_seconds": {
+    "base_ports_s": 34.5615619670001,
+    "vertex_s": 1819.1925369480014
+  },
+  "current_settings": {
+    "train": {
+      "workers": 8,
+      "microbatch": 512,
+      "pin_memory": true,
+      "prefetch": 2
+    },
+    "inference": {
+      "workers": 8,
+      "microbatch": 512,
+      "pin_memory": false,
+      "prefetch": 2
+    }
+  },
+  "observed_peak": {
+    "ram_bytes": 4212436992,
+    "vram_bytes": 1623893504
+  },
+  "final_inference_settings": {
+    "workers": 8,
+    "microbatch": 512,
+    "pin_memory": false,
+    "prefetch": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "file": "/content/fraudgt-cache/smoke/fixture/HI-Small_Trans.csv",
+  "sha256": "cb1d810b917dfedd187c76035dd3bd9e98a0e8cd54a2ae4538c0e5d3c0af896c",
+  "data_id": "1341963f63ba13224832e9d6d07475733ab931382d032686c6eefb17ae208e1f",
+  "utc_resolution": "minute",
+  "row_limit": null,
+  "rebuild": "Original CSV plus the experiment source snapshot",
+  "local_cache": {
+    "transactions": "transactions/*.npy",
+    "csr": "csr/*.npy"
+  }
+}

@@ -1,0 +1,922 @@
+{
+  "version": 1,
+  "dtype": "float32",
+  "edge_dim": 61,
+  "node_columns": [
+    {
+      "name": "constant",
+      "formula": "1",
+      "scale": "identity",
+      "window_seconds": null,
+      "dtype": "float32"
+    },
+    {
+      "name": "ego",
+      "formula": "1 for either query endpoint, 0 otherwise",
+      "scale": "identity",
+      "window_seconds": null,
+      "dtype": "float32"
+    }
+  ],
+  "relations": {
+    "to": [
+      {
+        "name": "elapsed_seconds",
+        "formula": "timestamp minus first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "amount_received",
+        "formula": "Amount Received",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "receiving_currency_code",
+        "formula": "receiving currency registered in lexical order after each minute; unknown code -1",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "payment_format_code",
+        "formula": "payment format registered in lexical order after each minute; unknown code -1",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "receiving_port",
+        "formula": "receiving account's zero-based local counterparty number; unseen -1",
+        "scale": "identity",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      }
+    ],
+    "rev_to": [
+      {
+        "name": "elapsed_seconds",
+        "formula": "timestamp minus first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "amount_received",
+        "formula": "Amount Received",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "receiving_currency_code",
+        "formula": "receiving currency registered in lexical order after each minute; unknown code -1",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "payment_format_code",
+        "formula": "payment format registered in lexical order after each minute; unknown code -1",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "sending_port",
+        "formula": "sending account's zero-based local counterparty number; unseen -1",
+        "scale": "identity",
+        "window_seconds": null,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_outgoing_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "source_incoming_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_outgoing_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_unique_counterparties",
+        "formula": "number of distinct counterparties",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_transactions",
+        "formula": "number of transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_unique_per_transaction",
+        "formula": "distinct counterparties / transactions",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_mean",
+        "formula": "population mean of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_sum",
+        "formula": "population sum of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_variance",
+        "formula": "population variance of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_skewness",
+        "formula": "population skewness of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_excess_kurtosis",
+        "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_mean",
+        "formula": "population mean of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_sum",
+        "formula": "population sum of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_variance",
+        "formula": "population variance of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_skewness",
+        "formula": "population skewness of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_time_excess_kurtosis",
+        "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      },
+      {
+        "name": "destination_incoming_amount_samples",
+        "formula": "number of transactions in current receiving currency",
+        "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+        "window_seconds": 86400,
+        "dtype": "float32"
+      }
+    ]
+  },
+  "relation_rules": {
+    "rev_to": "shares base and motif; swaps source/destination vertex blocks, preserving actual transaction directions"
+  },
+  "parameters": {
+    "scatter_window": 21600,
+    "cycle_window": 86400,
+    "vertex_window": 86400,
+    "simple_cycle_max": 10,
+    "scatter_bins": [
+      2,
+      3,
+      4,
+      5,
+      10
+    ],
+    "temporal_bins": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "simple_bins": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "time_window": "(query_timestamp - window_seconds, query_timestamp)",
+  "base_first_minute": "zero vector; registered category codes enter the scaler after the minute commits",
+  "vertex_zero_rule": "empty samples, zero denominators and undefined standardized moments map to 0 before z-score"
+}

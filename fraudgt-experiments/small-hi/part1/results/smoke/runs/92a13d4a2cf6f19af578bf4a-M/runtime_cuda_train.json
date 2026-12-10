@@ -1,0 +1,92 @@
+{
+  "diagnostics": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "cpu_quota": null,
+    "cpu_quota_source": "/sys/fs/cgroup/cpu.max",
+    "effective_cores": 2,
+    "available_ram": 11613020160,
+    "shared_memory_free": 6031409152,
+    "local_disk_free": 252914966528,
+    "open_file_limit": 1048576,
+    "cuda_available": true,
+    "driver": "580.82.07",
+    "torch_cuda": "13.0",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "torch-geometric": null,
+      "torch-scatter": null,
+      "torch-sparse": null,
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "PyYAML": "6.0.4",
+      "psutil": "5.9.5"
+    },
+    "device": "cuda",
+    "graph_reduction_ok": true,
+    "pyg_extension_probe": null,
+    "pyg_setup_status": null,
+    "accelerator": "Tesla T4",
+    "vram_total": 15637086208,
+    "vram_available": 15508242432,
+    "compute_capability": [
+      7,
+      5
+    ],
+    "output_readback_ok": true,
+    "previous_environment_changes": {}
+  },
+  "settings": {
+    "train": {
+      "workers": 0,
+      "microbatch": 4,
+      "pin_memory": false,
+      "prefetch": 0
+    },
+    "inference": {
+      "workers": 0,
+      "microbatch": 4,
+      "pin_memory": false,
+      "prefetch": 0
+    }
+  },
+  "measurements": {
+    "train": [],
+    "inference": []
+  },
+  "feature_seconds": {
+    "base_ports_s": 0.006223105999993095,
+    "motif_s": 0.01203579200000604
+  },
+  "current_settings": {
+    "train": {
+      "workers": 0,
+      "microbatch": 4,
+      "pin_memory": false,
+      "prefetch": 0
+    },
+    "inference": {
+      "workers": 0,
+      "microbatch": 4,
+      "pin_memory": false,
+      "prefetch": 0
+    }
+  },
+  "observed_peak": {
+    "ram_bytes": 1601392640,
+    "vram_bytes": 71969280
+  },
+  "final_inference_settings": {
+    "workers": 0,
+    "microbatch": 4,
+    "pin_memory": false,
+    "prefetch": 0
+  }
+}

@@ -1,0 +1,136 @@
+out_dir: /nobackup/users/junhong/Logs/results
+metric_best: f1
+seed: 42
+wandb:
+  use: false
+  project: unifiedGT
+dataset:
+  dir: /nobackup/users/junhong/Data
+  format: AML
+  name: Small-HI
+  reverse_mp: true
+  add_ports: true
+  task: hetero_edge
+  task_type: classification
+  task_entity: ('node', 'to', 'node')
+  transductive: true
+  node_encoder: true
+  node_encoder_name: Hetero_Raw
+  node_encoder_bn: false
+  edge_encoder: true
+  edge_encoder_name: Hetero_Raw
+  edge_encoder_bn: false
+num_threads: 24
+num_workers: 18
+train:
+  mode: custom
+  sampler: causal_disjoint
+  neighbor_sizes:
+  - 50
+  - 50
+  add_ego_id: true
+  iter_per_epoch: 256
+  batch_size: 2048
+  eval_period: 4
+  ckpt_period: 100
+  tqdm: true
+  persistent_workers: true
+  pin_memory: true
+val:
+  sampler: causal_disjoint
+  iter_per_epoch: 256
+  tqdm: true
+model:
+  type: GTModel
+  loss_fun: weighted_cross_entropy
+  loss_fun_weight:
+  - 1
+  - 6
+  edge_decoding: dot
+  graph_pooling: mean
+gt:
+  layer_type: SparseNodeTransformer
+  layers_pre_gt: 0
+  layers: 2
+  layers_post_gt: 2
+  attn_heads: 8
+  dim_hidden: 64
+  input_dropout: 0.0
+  dropout: 0.2
+  attn_dropout: 0.3
+  batch_norm: false
+  layer_norm: true
+  l2_norm: false
+  act: gelu
+  attn_mask: Edge
+  residual: Fixed
+  ffn: Type
+  jumping_knowledge: false
+gnn:
+  dropout: 0.2
+optim:
+  batch_accumulation: 8
+  clip_grad_norm: true
+  optimizer: adamW
+  weight_decay: 1e-5
+  base_lr: 0.001
+  max_epoch: 500
+  scheduler: cosine_with_warmup
+  num_warmup_epochs: 5
+  clip_grad_norm_value: 1.0
+experiment:
+  split_percent:
+  - 70
+  - 15
+  - 15
+  threshold: 0.5
+  precision: fp32
+  optimizer_groups: upstream_iterator
+  accumulation_boundary: upstream_one_based_plus_one
+  checkpoint_seconds: 900
+  checkpoint_steps: 100
+  scatter_hours: 6
+  cycle_hours: 24
+  simple_cycle_max: 10
+  vertex_hours: 24
+  scatter_bins:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 10
+  temporal_cycle_bins:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  simple_cycle_bins:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+variants:
+  M:
+    motif: true
+    vertex: false
+  B5:
+    motif: false
+    vertex: false
+  V:
+    motif: false
+    vertex: true
+mode: full
+upstream:
+  repository: https://github.com/junhongmit/FraudGT
+  commit: f88db9dc003a6f521a90631c4741541686043119
+  config_blob: b67e771b06490e940c853dfa5304f3be98734a1d
