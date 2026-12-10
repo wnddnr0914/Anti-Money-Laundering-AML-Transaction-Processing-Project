@@ -1,0 +1,363 @@
+{
+  "diagnostics": {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_affinity_source": "psutil",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpu_quota_cores": null,
+    "cpu_quota_source": "affinity fallback",
+    "cuda_available": true,
+    "cuda_build_version": "13.0",
+    "cuda_driver": {
+      "reported": [
+        "0, NVIDIA L4, 580.82.07"
+      ],
+      "source": "nvidia-smi"
+    },
+    "device": "cuda:0",
+    "drive": {
+      "path": "/content/drive/MyDrive/FraudGT",
+      "write_read_ok": true
+    },
+    "effective_cores": 12.0,
+    "gpu": {
+      "available_vram_bytes": 23422173184,
+      "compute_capability": [
+        8,
+        9
+      ],
+      "name": "NVIDIA L4",
+      "total_vram_bytes": 23659151360
+    },
+    "graph_extensions": {
+      "torch_geometric": {
+        "available": true,
+        "version": "2.8.1"
+      },
+      "torch_native": {
+        "available": true,
+        "operation": "scatter_add and backward"
+      },
+      "torch_scatter": {
+        "available": true,
+        "version": "2.1.2+pt211cu130"
+      },
+      "torch_sparse": {
+        "available": true,
+        "version": "0.6.18+pt211cu130"
+      }
+    },
+    "local_disk_available_bytes": 252713467904,
+    "local_disk_path": "/content/fraudgt-part2-cache",
+    "open_file_limit": 1048576,
+    "packages": {
+      "PyYAML": "6.0.3",
+      "numpy": "2.1.3",
+      "psutil": "5.9.5",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "torch": "2.11.0+cu130",
+      "torch-geometric": "2.8.1",
+      "torch-scatter": "2.1.2+pt211cu130",
+      "torch-sparse": "0.6.18+pt211cu130"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "ram_available_bytes": 51679219712,
+    "ram_source": "psutil",
+    "ram_total_bytes": 56863301632,
+    "shm_available_bytes": 27425505280,
+    "torch_version": "2.11.0+cu130"
+  },
+  "inference": {
+    "cpu": {
+      "measurements": [
+        {
+          "median_transactions_per_second": 2016.521529394357,
+          "peak_ram_bytes": 29726973952,
+          "peak_vram_bytes": null,
+          "read_seconds": null,
+          "settings": {
+            "fixed_batching": true,
+            "microbatch_size": 512,
+            "non_blocking": false,
+            "persistent_workers": true,
+            "pin_memory": false,
+            "prefetch_factor": 2,
+            "torch_threads": 4,
+            "workers": 8
+          },
+          "startup_seconds": 0.18283794199999193,
+          "status": "measured",
+          "throughput": [
+            2043.294270818108,
+            1829.5912018681931,
+            1864.9558343764438,
+            1906.780673331484,
+            1922.0193107270156,
+            2026.4629122590072,
+            2079.9738890152603,
+            2006.5801465297068,
+            2064.221842163279,
+            2136.971331135393
+          ]
+        }
+      ],
+      "settings": {
+        "fixed_batching": true,
+        "microbatch_size": 512,
+        "non_blocking": false,
+        "persistent_workers": true,
+        "pin_memory": false,
+        "prefetch_factor": 2,
+        "torch_threads": 4,
+        "workers": 8
+      }
+    },
+    "cuda:0": {
+      "measurements": [
+        {
+          "median_transactions_per_second": 10494.876651574596,
+          "peak_ram_bytes": 29575729152,
+          "peak_vram_bytes": 479725568,
+          "read_seconds": null,
+          "settings": {
+            "fixed_batching": true,
+            "microbatch_size": 512,
+            "non_blocking": false,
+            "persistent_workers": true,
+            "pin_memory": false,
+            "prefetch_factor": 2,
+            "torch_threads": 4,
+            "workers": 8
+          },
+          "startup_seconds": 0.18082281300007708,
+          "status": "measured",
+          "throughput": [
+            12378.648072355056,
+            3462.0154853756876,
+            11609.390536699619,
+            3713.5039667855294,
+            11879.874606066882,
+            3927.459681605729,
+            10475.396135825606,
+            10514.357167323587,
+            13915.371183314579,
+            8917.479823190091
+          ]
+        },
+        {
+          "median_transactions_per_second": 9723.971471612525,
+          "peak_ram_bytes": 29597593600,
+          "peak_vram_bytes": 479725568,
+          "read_seconds": null,
+          "settings": {
+            "fixed_batching": true,
+            "microbatch_size": 512,
+            "non_blocking": true,
+            "persistent_workers": true,
+            "pin_memory": true,
+            "prefetch_factor": 2,
+            "torch_threads": 4,
+            "workers": 8
+          },
+          "startup_seconds": 0.18918410399999175,
+          "status": "measured",
+          "throughput": [
+            14343.808913013236,
+            2836.948623329826,
+            16195.020564162014,
+            3383.7524453848127,
+            16515.838406775467,
+            3967.99935619209,
+            13142.41570216385,
+            4571.015170041163,
+            26740.2860166045,
+            6305.527241061202
+          ]
+        }
+      ],
+      "settings": {
+        "fixed_batching": true,
+        "microbatch_size": 512,
+        "non_blocking": false,
+        "persistent_workers": true,
+        "pin_memory": false,
+        "prefetch_factor": 2,
+        "torch_threads": 4,
+        "workers": 8
+      }
+    }
+  },
+  "precision": "FP32",
+  "previous_environment": {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "cpu_affinity_source": "psutil",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpu_quota_cores": null,
+    "cpu_quota_source": "affinity fallback",
+    "cuda_available": true,
+    "cuda_build_version": "13.0",
+    "cuda_driver": {
+      "reported": [
+        "0, NVIDIA A100-SXM4-80GB, 580.82.07"
+      ],
+      "source": "nvidia-smi"
+    },
+    "device": "cuda:0",
+    "drive": {
+      "path": "/content/drive/MyDrive/FraudGT",
+      "write_read_ok": true
+    },
+    "effective_cores": 12.0,
+    "gpu": {
+      "available_vram_bytes": 84564312064,
+      "compute_capability": [
+        8,
+        0
+      ],
+      "name": "NVIDIA A100-SXM4-80GB",
+      "total_vram_bytes": 85094825984
+    },
+    "graph_extensions": {
+      "torch_geometric": {
+        "available": true,
+        "version": "2.8.1"
+      },
+      "torch_native": {
+        "available": true,
+        "operation": "scatter_add and backward"
+      },
+      "torch_scatter": {
+        "available": true,
+        "version": "2.1.2+pt211cu130"
+      },
+      "torch_sparse": {
+        "available": true,
+        "version": "0.6.18+pt211cu130"
+      }
+    },
+    "local_disk_available_bytes": 252706267136,
+    "local_disk_path": "/content/fraudgt-part2-cache",
+    "open_file_limit": 1048576,
+    "packages": {
+      "PyYAML": "6.0.3",
+      "numpy": "2.1.3",
+      "psutil": "5.9.5",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "torch": "2.11.0+cu130",
+      "torch-geometric": "2.8.1",
+      "torch-scatter": "2.1.2+pt211cu130",
+      "torch-sparse": "0.6.18+pt211cu130"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "ram_available_bytes": 173043335168,
+    "ram_source": "psutil",
+    "ram_total_bytes": 179370455040,
+    "shm_available_bytes": 88234524672,
+    "torch_version": "2.11.0+cu130"
+  },
+  "training": {
+    "cuda:0": {
+      "measurements": [
+        {
+          "median_transactions_per_second": 5723.250711265152,
+          "peak_ram_bytes": 25247490048,
+          "peak_vram_bytes": 1549831168,
+          "read_seconds": null,
+          "settings": {
+            "fixed_batching": true,
+            "microbatch_size": 512,
+            "non_blocking": false,
+            "persistent_workers": true,
+            "pin_memory": false,
+            "prefetch_factor": 2,
+            "torch_threads": 4,
+            "workers": 8
+          },
+          "startup_seconds": 0.17736543099999835,
+          "status": "measured",
+          "throughput": [
+            5750.376191969598,
+            5367.257250512238,
+            5577.050756381941,
+            4644.71168152941,
+            5696.125230560706,
+            4775.75125359762,
+            7000.877649576621,
+            7236.540561044661,
+            7341.417995818183,
+            7424.59167963439
+          ]
+        },
+        {
+          "median_transactions_per_second": 5907.0010865929635,
+          "peak_ram_bytes": 29496504320,
+          "peak_vram_bytes": 1549831168,
+          "read_seconds": null,
+          "settings": {
+            "fixed_batching": true,
+            "microbatch_size": 512,
+            "non_blocking": true,
+            "persistent_workers": true,
+            "pin_memory": true,
+            "prefetch_factor": 2,
+            "torch_threads": 4,
+            "workers": 8
+          },
+          "startup_seconds": 0.18802263499992478,
+          "status": "measured",
+          "throughput": [
+            6053.970914217479,
+            5760.031258968447,
+            4816.604321469509,
+            5615.6596574193745,
+            4940.510428592555,
+            5096.261334408827,
+            6274.10106468982,
+            7164.002518832481,
+            8763.489365751599,
+            9227.471865234378
+          ]
+        }
+      ],
+      "settings": {
+        "fixed_batching": true,
+        "microbatch_size": 512,
+        "non_blocking": true,
+        "persistent_workers": true,
+        "pin_memory": true,
+        "prefetch_factor": 2,
+        "torch_threads": 4,
+        "workers": 8
+      }
+    }
+  }
+}

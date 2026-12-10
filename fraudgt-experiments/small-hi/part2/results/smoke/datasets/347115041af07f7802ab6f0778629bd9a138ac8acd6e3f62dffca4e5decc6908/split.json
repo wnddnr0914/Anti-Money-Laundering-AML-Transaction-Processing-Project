@@ -1,0 +1,42 @@
+{
+  "data_sha256": "347115041af07f7802ab6f0778629bd9a138ac8acd6e3f62dffca4e5decc6908",
+  "split_fingerprint": "27c2101ef20c1c7abc942b8135f4cacacd45c416adeb1449fdcb936a0a9a7b62",
+  "edge_id_base": 1,
+  "timezone": "UTC",
+  "total": 48,
+  "target_fractions": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "boundaries": {
+    "val_start": 1663520400,
+    "test_start": 1663790400
+  },
+  "splits": {
+    "train": {
+      "count": 34,
+      "positive_count": 7,
+      "positive_rate": 0.20588235294117646,
+      "fraction": 0.7083333333333334,
+      "min_timestamp": 1661990400,
+      "max_timestamp": 1663430400
+    },
+    "val": {
+      "count": 6,
+      "positive_count": 1,
+      "positive_rate": 0.16666666666666666,
+      "fraction": 0.125,
+      "min_timestamp": 1663520400,
+      "max_timestamp": 1663700400
+    },
+    "test": {
+      "count": 8,
+      "positive_count": 2,
+      "positive_rate": 0.25,
+      "fraction": 0.16666666666666666,
+      "min_timestamp": 1663790400,
+      "max_timestamp": 1664060400
+    }
+  }
+}

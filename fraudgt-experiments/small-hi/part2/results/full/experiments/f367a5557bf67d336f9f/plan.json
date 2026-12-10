@@ -1,0 +1,116 @@
+{
+  "baseline_path": "/content/drive/MyDrive/FraudGT/runs/ab315c99b57c2b42fa8a9e6a-B5",
+  "created_at": "2026-12-09T06:31:13.144935+00:00",
+  "data_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+  "effective_config": {
+    "accumulation": 8,
+    "accumulation_rule": "upstream_it_plus_1",
+    "attention_dropout": 0.3,
+    "attention_mask": "Edge",
+    "batch_size": 2048,
+    "checkpoint_epochs": 10,
+    "checkpoint_seconds": 900,
+    "checkpoint_steps": 100,
+    "class_weights": [
+      1,
+      6
+    ],
+    "clip_norm": 1.0,
+    "dropout": 0.2,
+    "early_stopping_patience_epochs": 100,
+    "ego_id": true,
+    "epochs": 500,
+    "eval_period": 10,
+    "fanouts": [
+      50,
+      50
+    ],
+    "ffn": "Type",
+    "gt_batch_norm": false,
+    "gt_layer_norm": true,
+    "heads": 8,
+    "hidden_dim": 64,
+    "input_dropout": 0.0,
+    "layers": 2,
+    "learning_rate": 0.001,
+    "loss": "sample_weighted_bce_with_logits",
+    "optimizer": "AdamW",
+    "optimizer_groups": "upstream_one_pass_named_parameter_filter",
+    "ports": true,
+    "post_layers": 2,
+    "precision": "FP32",
+    "residual": "Fixed",
+    "reverse_mp": true,
+    "scheduler": "cosine_with_warmup",
+    "seed": 42,
+    "smoke": false,
+    "split": [
+      70,
+      15,
+      15
+    ],
+    "threshold": 0.5,
+    "time_dim": 16,
+    "train_batches": 256,
+    "upstream_commit": "f88db9dc003a6f521a90631c4741541686043119",
+    "val_batches": 256,
+    "variants": [
+      "T",
+      "MVT"
+    ],
+    "warmup_epochs": 5,
+    "weight_decay": 1e-05
+  },
+  "feature_fingerprint": "5e596a2a68f2a876ccf88bad175c74771117eab667fdf272d198a717abe2988a",
+  "implementation_sha256": "519701c0ac016a45c9ff70741006fc82e8ec8b645c62ccdbc637810dd4db3845",
+  "mode": "full",
+  "override_yaml_sha256": "9caec86ac19a593c77bab5cadc1d2687d6bf0d7a40ffb75f09439278c7dab403",
+  "plan_id": "f367a5557bf67d336f9f",
+  "runs": [
+    {
+      "config_hash": "cd24385f6f2d0b32eb16364f470098fdb54774a8501efafe02888b52aecc95a1",
+      "path": "runs/f367a5557bf67d336f9f-T-42",
+      "progress": {
+        "best_epoch": 300,
+        "best_val_f1": 0.6114352392065344,
+        "early_stopped": true,
+        "epoch": 400,
+        "estimated_remaining_seconds": 173.46235793974083,
+        "last_epoch_seconds": 204.5036308130002,
+        "step": 12800
+      },
+      "run_id": "f367a5557bf67d336f9f-T-42",
+      "seed": 42,
+      "status": "complete",
+      "variant": "T"
+    },
+    {
+      "config_hash": "34f11eec7636247abc7ac5266b8bfa845135f5fda3b673385ad85bbfad52d6a0",
+      "path": "runs/f367a5557bf67d336f9f-MVT-42",
+      "progress": {
+        "best_epoch": 290,
+        "best_val_f1": 0.5658324265505985,
+        "early_stopped": true,
+        "epoch": 390,
+        "estimated_remaining_seconds": 216.27044731287728,
+        "last_epoch_seconds": 246.02833131800003,
+        "step": 12480
+      },
+      "run_id": "f367a5557bf67d336f9f-MVT-42",
+      "seed": 42,
+      "status": "complete",
+      "variant": "MVT"
+    }
+  ],
+  "seed": 42,
+  "source_snapshot": {
+    "path": "source.zip",
+    "sha256": "02504197c54f047bbc75e649c8cd93a4eabb0633022fdbe7bbdd65d63f500630",
+    "size": 45242
+  },
+  "split_fingerprint": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+  "status": "complete",
+  "upstream_commit": "f88db9dc003a6f521a90631c4741541686043119",
+  "upstream_yaml_sha256": "1cca311ac945341c31591bbd3ee8268b73085c971054d419118216502af93130",
+  "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323"
+}

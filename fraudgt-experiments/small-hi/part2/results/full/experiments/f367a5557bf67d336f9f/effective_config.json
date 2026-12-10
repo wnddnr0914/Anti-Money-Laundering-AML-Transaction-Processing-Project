@@ -1,0 +1,59 @@
+{
+  "accumulation": 8,
+  "accumulation_rule": "upstream_it_plus_1",
+  "attention_dropout": 0.3,
+  "attention_mask": "Edge",
+  "batch_size": 2048,
+  "checkpoint_epochs": 10,
+  "checkpoint_seconds": 900,
+  "checkpoint_steps": 100,
+  "class_weights": [
+    1,
+    6
+  ],
+  "clip_norm": 1.0,
+  "dropout": 0.2,
+  "early_stopping_patience_epochs": 100,
+  "ego_id": true,
+  "epochs": 500,
+  "eval_period": 10,
+  "fanouts": [
+    50,
+    50
+  ],
+  "ffn": "Type",
+  "gt_batch_norm": false,
+  "gt_layer_norm": true,
+  "heads": 8,
+  "hidden_dim": 64,
+  "input_dropout": 0.0,
+  "layers": 2,
+  "learning_rate": 0.001,
+  "loss": "sample_weighted_bce_with_logits",
+  "optimizer": "AdamW",
+  "optimizer_groups": "upstream_one_pass_named_parameter_filter",
+  "ports": true,
+  "post_layers": 2,
+  "precision": "FP32",
+  "residual": "Fixed",
+  "reverse_mp": true,
+  "scheduler": "cosine_with_warmup",
+  "seed": 42,
+  "smoke": false,
+  "split": [
+    70,
+    15,
+    15
+  ],
+  "threshold": 0.5,
+  "time_dim": 16,
+  "train_batches": 256,
+  "upstream_commit": "f88db9dc003a6f521a90631c4741541686043119",
+  "val_batches": 256,
+  "variants": [
+    "T",
+    "MVT"
+  ],
+  "warmup_epochs": 5,
+  "weight_decay": 1e-05
+}

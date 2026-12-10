@@ -1,0 +1,278 @@
+{
+  "artifacts": {
+    "confusion_matrix": {
+      "path": "evaluation/confusion_matrix.json",
+      "sha256": "f20a2b992c8330ac90de0d83f64c42e55a6b9f21b9a68eaeb1cb1fbfeb43889f",
+      "size": 118
+    },
+    "metrics": {
+      "path": "evaluation/test_metrics.json",
+      "sha256": "045b6d021c82a438e0432d82a88230be24651e9a0b7aed493262fa551af5feb5",
+      "size": 509
+    },
+    "predictions": {
+      "path": "evaluation/test_predictions.parquet",
+      "sha256": "4c89a1d090af30ac07c10bb047500b7de928926544fb45c3e9776369d2c90824",
+      "size": 3039
+    },
+    "run_metrics": {
+      "path": "run_metrics.csv",
+      "sha256": "1ec9ab5f02850175c669d4b739257017f8e6f8be40824e4cad5d009ab9001ab0",
+      "size": 439
+    },
+    "runtime": {
+      "path": "runtime.json",
+      "sha256": "b206d1549555fd267e4730c840a9ebac0e9128c4b1898e46e9e5a81d148d1fd2",
+      "size": 2824
+    }
+  },
+  "checkpoints": {
+    "best": {
+      "complete": true,
+      "created_at": "2026-12-09T06:23:49.235630+00:00",
+      "epoch": 0,
+      "format_version": 1,
+      "id": "best-000000000001-4b6f1d23cee249619a99b687032096f7",
+      "kind": "best",
+      "path": "best-000000000001-4b6f1d23cee249619a99b687032096f7.pt",
+      "sha256": "c19d70bf04924e25d09505ea69caa3fd016c6722af1f7d0ff021a848f8007a31",
+      "size": 2847643,
+      "step": 1
+    },
+    "final": {
+      "complete": true,
+      "created_at": "2026-12-09T06:23:50.315227+00:00",
+      "epoch": 2,
+      "format_version": 1,
+      "id": "final-000000000002-345a6b3ab22d40d9ba1c13fd97ee3e9c",
+      "kind": "final",
+      "path": "final-000000000002-345a6b3ab22d40d9ba1c13fd97ee3e9c.pt",
+      "sha256": "2786f01cfa5e74055cb11b5aefadf4e188e60aae34b79f572f9c2c6d129dda43",
+      "size": 2847515,
+      "step": 2
+    },
+    "last": {
+      "complete": true,
+      "created_at": "2026-12-09T06:23:50.193212+00:00",
+      "epoch": 2,
+      "format_version": 1,
+      "id": "last-000000000002-95f5d7df0e304ebaacaf266f171a2768",
+      "kind": "last",
+      "path": "last-000000000002-95f5d7df0e304ebaacaf266f171a2768.pt",
+      "sha256": "2786f01cfa5e74055cb11b5aefadf4e188e60aae34b79f572f9c2c6d129dda43",
+      "size": 2847515,
+      "step": 2
+    }
+  },
+  "config_hash": "d4a801ef5a87f6f4b5b01b03b386c546c7beaabeb9e9141c9a204143679b64bc",
+  "data_sha256": "347115041af07f7802ab6f0778629bd9a138ac8acd6e3f62dffca4e5decc6908",
+  "early_stopped": false,
+  "epochs_completed": 2,
+  "feature_fingerprint": "c612d7ddad399598968087df0b831c7cfbf38698b3de31fb2b900ecc0d8aa4e4",
+  "implementation_sha256": "519701c0ac016a45c9ff70741006fc82e8ec8b645c62ccdbc637810dd4db3845",
+  "metrics": {
+    "AP": 0.41666666666666663,
+    "F1": 0.4,
+    "FN": 0,
+    "FP": 6,
+    "TN": 0,
+    "TP": 2,
+    "best_epoch": 1,
+    "inference_seconds": 0.22143203299998504,
+    "inference_transactions_per_second": 36.128467465231374,
+    "peak_ram_bytes": 12189761536,
+    "peak_vram_bytes": 71923712,
+    "precision": 0.25,
+    "recall": 1.0,
+    "seed": 42,
+    "test_n": 8,
+    "test_positive_n": 2,
+    "threshold": 0.5,
+    "train_seconds": 0.995516393999992,
+    "train_transactions_per_second": 64.28824315272955,
+    "val_f1": 0.2857142857142857,
+    "validation_seconds": 0.5353338660000304,
+    "variant": "MVT"
+  },
+  "mode": "smoke",
+  "model": {
+    "configuration": {
+      "attention_dropout": 0.3,
+      "dropout": 0.2,
+      "heads": 8,
+      "hidden_dim": 64,
+      "layers": 2,
+      "post_layers": 2,
+      "time_dim": 16
+    },
+    "parameters": 255753
+  },
+  "plan_id": "8c088e157b90fd3de5dc",
+  "run_id": "8c088e157b90fd3de5dc-MVT-42",
+  "runtime": {
+    "diagnostics": {
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cpu_affinity_source": "psutil",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+      "cpu_quota_cores": null,
+      "cpu_quota_source": "affinity fallback",
+      "cuda_available": true,
+      "cuda_build_version": "13.0",
+      "cuda_driver": {
+        "reported": [
+          "0, Tesla T4, 580.82.07"
+        ],
+        "source": "nvidia-smi"
+      },
+      "device": "cuda:0",
+      "drive": {
+        "path": "/content/drive/MyDrive/FraudGT",
+        "write_read_ok": true
+      },
+      "effective_cores": 8.0,
+      "gpu": {
+        "available_vram_bytes": 15508242432,
+        "compute_capability": [
+          7,
+          5
+        ],
+        "name": "Tesla T4",
+        "total_vram_bytes": 15637086208
+      },
+      "graph_extensions": {
+        "torch_geometric": {
+          "available": false,
+          "reason": "No module named 'torch_geometric'",
+          "version": null
+        },
+        "torch_native": {
+          "available": true,
+          "operation": "scatter_add and backward"
+        },
+        "torch_scatter": {
+          "available": false,
+          "reason": "No module named 'torch_scatter'",
+          "version": null
+        },
+        "torch_sparse": {
+          "available": false,
+          "reason": "No module named 'torch_sparse'",
+          "version": null
+        }
+      },
+      "local_disk_available_bytes": 252911521792,
+      "local_disk_path": "/content/fraudgt-part2-cache",
+      "open_file_limit": 1048576,
+      "packages": {
+        "PyYAML": "6.0.4",
+        "numpy": "2.4.6",
+        "psutil": "5.9.5",
+        "pyarrow": "23.0.1",
+        "scikit-learn": "1.6.1",
+        "torch": "2.14.1+cu130",
+        "torch-geometric": null,
+        "torch-scatter": null,
+        "torch-sparse": null
+      },
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.16",
+      "ram_available_bytes": 52039004160,
+      "ram_source": "psutil",
+      "ram_total_bytes": 54750392320,
+      "shm_available_bytes": 26411532288,
+      "torch_version": "2.14.1+cu130"
+    },
+    "inference": {
+      "cpu": {
+        "status": "not_measured"
+      },
+      "cuda:0": {
+        "measurements": [],
+        "settings": {
+          "fixed_batching": true,
+          "microbatch_size": 512,
+          "non_blocking": false,
+          "persistent_workers": false,
+          "pin_memory": false,
+          "prefetch_factor": null,
+          "torch_threads": 1,
+          "workers": 8
+        }
+      }
+    },
+    "precision": "FP32",
+    "previous_environment": null,
+    "training": {
+      "cuda:0": {
+        "measurements": [],
+        "settings": {
+          "fixed_batching": true,
+          "microbatch_size": 512,
+          "non_blocking": false,
+          "persistent_workers": false,
+          "pin_memory": false,
+          "prefetch_factor": null,
+          "torch_threads": 1,
+          "workers": 8
+        }
+      }
+    }
+  },
+  "seed": 42,
+  "split": {
+    "boundaries": {
+      "test_start": 1663790400,
+      "val_start": 1663520400
+    },
+    "data_sha256": "347115041af07f7802ab6f0778629bd9a138ac8acd6e3f62dffca4e5decc6908",
+    "edge_id_base": 1,
+    "split_fingerprint": "27c2101ef20c1c7abc942b8135f4cacacd45c416adeb1449fdcb936a0a9a7b62",
+    "splits": {
+      "test": {
+        "count": 8,
+        "fraction": 0.16666666666666666,
+        "max_timestamp": 1664060400,
+        "min_timestamp": 1663790400,
+        "positive_count": 2,
+        "positive_rate": 0.25
+      },
+      "train": {
+        "count": 34,
+        "fraction": 0.7083333333333334,
+        "max_timestamp": 1663430400,
+        "min_timestamp": 1661990400,
+        "positive_count": 7,
+        "positive_rate": 0.20588235294117646
+      },
+      "val": {
+        "count": 6,
+        "fraction": 0.125,
+        "max_timestamp": 1663700400,
+        "min_timestamp": 1663520400,
+        "positive_count": 1,
+        "positive_rate": 0.16666666666666666
+      }
+    },
+    "target_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "timezone": "UTC",
+    "total": 48
+  },
+  "split_fingerprint": "27c2101ef20c1c7abc942b8135f4cacacd45c416adeb1449fdcb936a0a9a7b62",
+  "status": "complete",
+  "upstream_commit": "f88db9dc003a6f521a90631c4741541686043119",
+  "validation_ids_sha256": "296dc80682bcd794d09ece486767c60937730b5b9e5a9b0947b08c3cc710d4e3",
+  "variant": "MVT"
+}

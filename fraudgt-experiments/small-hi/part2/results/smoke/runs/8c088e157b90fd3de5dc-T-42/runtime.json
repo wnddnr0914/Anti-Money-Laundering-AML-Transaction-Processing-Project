@@ -1,0 +1,118 @@
+{
+  "diagnostics": {
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpu_affinity_source": "psutil",
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "cpu_quota_cores": null,
+    "cpu_quota_source": "affinity fallback",
+    "cuda_available": true,
+    "cuda_build_version": "13.0",
+    "cuda_driver": {
+      "reported": [
+        "0, Tesla T4, 580.82.07"
+      ],
+      "source": "nvidia-smi"
+    },
+    "device": "cuda:0",
+    "drive": {
+      "path": "/content/drive/MyDrive/FraudGT",
+      "write_read_ok": true
+    },
+    "effective_cores": 8.0,
+    "gpu": {
+      "available_vram_bytes": 15508242432,
+      "compute_capability": [
+        7,
+        5
+      ],
+      "name": "Tesla T4",
+      "total_vram_bytes": 15637086208
+    },
+    "graph_extensions": {
+      "torch_geometric": {
+        "available": false,
+        "reason": "No module named 'torch_geometric'",
+        "version": null
+      },
+      "torch_native": {
+        "available": true,
+        "operation": "scatter_add and backward"
+      },
+      "torch_scatter": {
+        "available": false,
+        "reason": "No module named 'torch_scatter'",
+        "version": null
+      },
+      "torch_sparse": {
+        "available": false,
+        "reason": "No module named 'torch_sparse'",
+        "version": null
+      }
+    },
+    "local_disk_available_bytes": 252911521792,
+    "local_disk_path": "/content/fraudgt-part2-cache",
+    "open_file_limit": 1048576,
+    "packages": {
+      "PyYAML": "6.0.4",
+      "numpy": "2.4.6",
+      "psutil": "5.9.5",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "torch": "2.14.1+cu130",
+      "torch-geometric": null,
+      "torch-scatter": null,
+      "torch-sparse": null
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.16",
+    "ram_available_bytes": 52039004160,
+    "ram_source": "psutil",
+    "ram_total_bytes": 54750392320,
+    "shm_available_bytes": 26411532288,
+    "torch_version": "2.14.1+cu130"
+  },
+  "inference": {
+    "cpu": {
+      "status": "not_measured"
+    },
+    "cuda:0": {
+      "measurements": [],
+      "settings": {
+        "fixed_batching": true,
+        "microbatch_size": 512,
+        "non_blocking": false,
+        "persistent_workers": false,
+        "pin_memory": false,
+        "prefetch_factor": null,
+        "torch_threads": 1,
+        "workers": 8
+      }
+    }
+  },
+  "precision": "FP32",
+  "previous_environment": null,
+  "training": {
+    "cuda:0": {
+      "measurements": [],
+      "settings": {
+        "fixed_batching": true,
+        "microbatch_size": 512,
+        "non_blocking": false,
+        "persistent_workers": false,
+        "pin_memory": false,
+        "prefetch_factor": null,
+        "torch_threads": 1,
+        "workers": 8
+      }
+    }
+  }
+}
