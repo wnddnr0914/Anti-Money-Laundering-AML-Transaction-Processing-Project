@@ -1,0 +1,29 @@
+{
+  "coverage": {
+    "test": {
+      "duplicate": 0,
+      "expected": 1425728,
+      "missing": 0,
+      "scored": 1425728
+    },
+    "val": {
+      "duplicate": 0,
+      "expected": 1425730,
+      "missing": 0,
+      "scored": 1425730
+    }
+  },
+  "model_version": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+  "splits": {
+    "test": {
+      "bytes": 180764,
+      "path": "evaluation/test_manifest.json",
+      "sha256": "2831471ab554bc097bdcecbfea2aafe516b0b97a96717a8c7a3132d5168bb74b"
+    },
+    "val": {
+      "bytes": 180533,
+      "path": "evaluation/val_manifest.json",
+      "sha256": "c64ae4d574df2cd42165debf83fb3e3f7b5edf95fbefad09a899dbc20cfd1e45"
+    }
+  }
+}

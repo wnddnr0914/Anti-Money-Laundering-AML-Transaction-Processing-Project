@@ -1,0 +1,9 @@
+{
+  "schemas": [
+    "feature_schema_B5.json",
+    "feature_schema_M.json",
+    "feature_schema_V.json"
+  ],
+  "verified_feature_blocks": [],
+  "local_feature_cache": "features/*.npy"
+}

@@ -1,0 +1,24 @@
+{
+  "FN": 457,
+  "FP": 463,
+  "TN": 759615,
+  "TP": 1104,
+  "ap": 0.7171782911388389,
+  "checkpoint_id": "best-000000009280-1d1c3038bca743a6855bd3c77f186634",
+  "f1": 0.7058823529411765,
+  "inference": {
+    "device": "cuda:0",
+    "peak_ram_bytes": 36037472256,
+    "peak_vram_bytes": 1028750336,
+    "seconds": 217.25821732400004,
+    "transactions_per_second": 3505.6855817985365
+  },
+  "missing_reason": null,
+  "n": 761639,
+  "positive_n": 1561,
+  "precision": 0.7045309508615188,
+  "recall": 0.7072389493914157,
+  "seed": 42,
+  "threshold": 0.5,
+  "variant": "MVT"
+}

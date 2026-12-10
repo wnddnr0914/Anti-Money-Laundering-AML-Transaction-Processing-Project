@@ -1,0 +1,12 @@
+{
+  "file": "/content/drive/MyDrive/FraudGT/HI-Small_Trans.csv",
+  "sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+  "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+  "utc_resolution": "minute",
+  "row_limit": null,
+  "rebuild": "Original CSV plus the experiment source snapshot",
+  "local_cache": {
+    "transactions": "transactions/*.npy",
+    "csr": "csr/*.npy"
+  }
+}

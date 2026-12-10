@@ -1,0 +1,4 @@
+variant,motif,vertex,seed,run_id,status,test_f1,AP,B5_run_id,delta_f1_pp
+M,True,False,42,15cfcb7090c5010d47ec6cd7-M,pending,,,,
+B5,False,False,42,15cfcb7090c5010d47ec6cd7-B5,pending,,,,
+V,False,True,42,15cfcb7090c5010d47ec6cd7-V,pending,,,,

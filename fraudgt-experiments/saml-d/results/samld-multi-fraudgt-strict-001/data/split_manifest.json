@@ -1,0 +1,110 @@
+{
+  "csv_sha256": "5b71ce2ea7b47fe6f19da1aa151776b04ec74560a852c2c077df91d20b8b4ef9",
+  "history_sha256": null,
+  "policy": "chronological_70_15_15",
+  "boundaries": [
+    "2023-05-18T19:28:03Z",
+    "2023-07-05T15:24:42Z"
+  ],
+  "boundary_epoch_seconds": [
+    1684438083,
+    1688570682
+  ],
+  "row_count": 9504852,
+  "splits": {
+    "train": {
+      "position_start": 0,
+      "position_stop": 6653394,
+      "row_count": 6653394,
+      "ratio": 0.6999997474973835,
+      "positive_count": 6764,
+      "negative_count": 6646630,
+      "unlabeled_count": 0,
+      "type_counts": [
+        261,
+        197,
+        320,
+        920,
+        267,
+        648,
+        260,
+        92,
+        229,
+        476,
+        376,
+        33,
+        249,
+        185,
+        653,
+        285,
+        1313
+      ],
+      "missing_positive_types": [],
+      "path": "splits/train.parquet",
+      "sha256": "b85cac094cabf775c7a22f09ece8449b103cdda8a98bffae82f99b0a38a58417"
+    },
+    "val": {
+      "position_start": 6653394,
+      "position_stop": 8079124,
+      "row_count": 1425730,
+      "ratio": 0.15000023146073185,
+      "positive_count": 1412,
+      "negative_count": 1424318,
+      "unlabeled_count": 0,
+      "type_counts": [
+        71,
+        86,
+        37,
+        173,
+        66,
+        134,
+        68,
+        87,
+        43,
+        92,
+        53,
+        14,
+        43,
+        31,
+        127,
+        93,
+        194
+      ],
+      "missing_positive_types": [],
+      "path": "splits/val.parquet",
+      "sha256": "6b7e476a2265097dd3d898dee8014279816f9752b2aef3b1594d270d79e53726"
+    },
+    "test": {
+      "position_start": 8079124,
+      "position_stop": 9504852,
+      "row_count": 1425728,
+      "ratio": 0.1500000210418847,
+      "positive_count": 1697,
+      "negative_count": 1424031,
+      "unlabeled_count": 0,
+      "type_counts": [
+        62,
+        62,
+        26,
+        241,
+        49,
+        163,
+        36,
+        58,
+        82,
+        88,
+        100,
+        7,
+        46,
+        34,
+        152,
+        128,
+        363
+      ],
+      "missing_positive_types": [],
+      "path": "splits/test.parquet",
+      "sha256": "3811063a3881e4f01ccaaf659ed216d77308b8047986b71338d52484c74154a0"
+    }
+  },
+  "split_sha256": "ae34a8a86d29a364308b5ad5774443174a5f103f289bceb2e34f741efa7f54e2"
+}

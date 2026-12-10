@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "data_sha256": "347115041af07f7802ab6f0778629bd9a138ac8acd6e3f62dffca4e5decc6908",
+  "split_fingerprint": "27c2101ef20c1c7abc942b8135f4cacacd45c416adeb1449fdcb936a0a9a7b62",
+  "feature_fingerprint": "c612d7ddad399598968087df0b831c7cfbf38698b3de31fb2b900ecc0d8aa4e4",
+  "source": "/content/fraudgt-part2-cache/fixture/HI-Small_Trans-smoke.csv",
+  "shared_features": "/content/fraudgt-part2-cache/fixture/shared/features.parquet",
+  "local_arrays": [
+    "amount_paid.npy",
+    "amount_received.npy",
+    "base.npy",
+    "dst.npy",
+    "edge_id.npy",
+    "incoming_offsets.npy",
+    "incoming_rows.npy",
+    "incoming_timestamps.npy",
+    "labels.npy",
+    "outgoing_offsets.npy",
+    "outgoing_rows.npy",
+    "outgoing_timestamps.npy",
+    "payment_currency.npy",
+    "payment_format.npy",
+    "ports.npy",
+    "receiving_currency.npy",
+    "split_codes.npy",
+    "src.npy",
+    "timestamp.npy"
+  ],
+  "metadata": [
+    "keys.json"
+  ],
+  "preprocessing_shards": "preprocess/v2-347115041af07f7802ab6f0778629bd9a138ac8acd6e3f62dffca4e5decc6908-1",
+  "restore": "Rebuild local arrays using the source CSV and optional shared M/V Parquet with matching SHA-256."
+}

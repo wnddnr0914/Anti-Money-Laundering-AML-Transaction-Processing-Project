@@ -1,0 +1,45 @@
+{
+  "batch_size": 512,
+  "bounds": [
+    6653394,
+    8079124
+  ],
+  "context_policy": "target_time_strict_past_v1",
+  "model_version": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+  "sampling_identity": {
+    "backend": "numpy",
+    "device_type": "cuda",
+    "fanout": [
+      50,
+      50
+    ],
+    "precision": "bf16",
+    "sampling_round": 0,
+    "seed": 42
+  },
+  "shard_batches": 16,
+  "snapshot_end_epoch_seconds": 1688570679,
+  "snapshot_id": "ae004a64d2f1eecaccda66e8928efedbceb6ef04b92ff596ef8a1be9836fb188",
+  "split": "val",
+  "threshold": 0.5,
+  "type_names": [
+    "Behavioural_Change_1",
+    "Behavioural_Change_2",
+    "Bipartite",
+    "Cash_Withdrawal",
+    "Cycle",
+    "Deposit-Send",
+    "Fan_In",
+    "Fan_Out",
+    "Gather-Scatter",
+    "Layered_Fan_In",
+    "Layered_Fan_Out",
+    "Over-Invoicing",
+    "Scatter-Gather",
+    "Single_large",
+    "Smurfing",
+    "Stacked Bipartite",
+    "Structuring"
+  ],
+  "version": 2
+}

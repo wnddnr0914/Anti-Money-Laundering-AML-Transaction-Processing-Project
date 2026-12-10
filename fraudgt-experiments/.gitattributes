@@ -1,0 +1,4 @@
+# Preserve archive-derived hashes across platforms.
+**/source/** -text
+**/source-snapshots/** -text
+**/results/** -text

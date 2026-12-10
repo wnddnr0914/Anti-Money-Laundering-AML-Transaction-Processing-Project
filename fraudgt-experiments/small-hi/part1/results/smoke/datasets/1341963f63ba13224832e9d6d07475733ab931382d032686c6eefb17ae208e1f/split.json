@@ -1,0 +1,40 @@
+{
+  "source_rows": 36,
+  "timestamp_basis": "UTC Unix seconds, original minute resolution",
+  "target_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "boundaries": {
+    "val_start": 1662024300,
+    "test_start": 1662024600
+  },
+  "splits": {
+    "train": {
+      "count": 25,
+      "ratio": 0.6944444444444444,
+      "min_timestamp": 1662022800,
+      "max_timestamp": 1662024180,
+      "positive_count": 5,
+      "positive_rate": 0.2
+    },
+    "val": {
+      "count": 5,
+      "ratio": 0.1388888888888889,
+      "min_timestamp": 1662024300,
+      "max_timestamp": 1662024540,
+      "positive_count": 1,
+      "positive_rate": 0.2
+    },
+    "test": {
+      "count": 6,
+      "ratio": 0.16666666666666666,
+      "min_timestamp": 1662024600,
+      "max_timestamp": 1662024900,
+      "positive_count": 2,
+      "positive_rate": 0.3333333333333333
+    }
+  },
+  "sha256": "ca0264c07f68686a771bdbd44f21e2d6b985b15dc47d0a2eee4e84c7e28f08e1"
+}

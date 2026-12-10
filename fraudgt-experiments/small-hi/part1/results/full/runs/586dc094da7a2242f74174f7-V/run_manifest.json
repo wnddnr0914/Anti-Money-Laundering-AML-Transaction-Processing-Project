@@ -1,0 +1,303 @@
+{
+  "run_id": "586dc094da7a2242f74174f7-V",
+  "run_path": "runs/586dc094da7a2242f74174f7-V",
+  "variant": "V",
+  "seed": 42,
+  "motif": false,
+  "vertex": true,
+  "config_hash": "5133ca0cbcacc0f4375893e0fab192e346d125ccfb3b5eb88668352b4fa87920",
+  "feature_schema_sha256": "c2a19ef102c544245634ddf316a90c9de88f4439b9cb4bb58c3b1826b0fd31bf",
+  "status": "complete",
+  "identity": {
+    "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+    "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+    "source_sha256": "ca57bbf889c18da22ea002b6af58e141c43834a30ee03a418a9ff66f665eee6c",
+    "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+    "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+    "config_hash": "5133ca0cbcacc0f4375893e0fab192e346d125ccfb3b5eb88668352b4fa87920",
+    "feature_schema_sha256": "c2a19ef102c544245634ddf316a90c9de88f4439b9cb4bb58c3b1826b0fd31bf"
+  },
+  "finished_at": "2026-12-08T21:17:47.921015+00:00",
+  "mode": "full",
+  "split": {
+    "source_rows": 5078345,
+    "timestamp_basis": "UTC Unix seconds, original minute resolution",
+    "target_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "boundaries": {
+      "val_start": 1662562560,
+      "test_start": 1662693420
+    },
+    "splits": {
+      "train": {
+        "count": 3554957,
+        "ratio": 0.7000227436300606,
+        "min_timestamp": 1661990400,
+        "max_timestamp": 1662562500,
+        "positive_count": 2856,
+        "positive_rate": 0.0008033852448848186
+      },
+      "val": {
+        "count": 761749,
+        "ratio": 0.14999945848499857,
+        "min_timestamp": 1662562560,
+        "max_timestamp": 1662693360,
+        "positive_count": 760,
+        "positive_rate": 0.0009977039681049794
+      },
+      "test": {
+        "count": 761639,
+        "ratio": 0.14997779788494087,
+        "min_timestamp": 1662693420,
+        "max_timestamp": 1663517880,
+        "positive_count": 1561,
+        "positive_rate": 0.0020495274007764834
+      }
+    },
+    "sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0"
+  },
+  "best_epoch": 100,
+  "val_f1": 0.5685393258426966,
+  "test_metrics": {
+    "test_n": 761639,
+    "test_positive_n": 1561,
+    "TP": 1069,
+    "FP": 358,
+    "FN": 492,
+    "TN": 759720,
+    "precision": 0.7491240364400841,
+    "recall": 0.6848174247277387,
+    "F1": 0.715528781793842,
+    "AP": 0.7151099080589767,
+    "threshold": 0.5,
+    "missing_metric_reason": null
+  },
+  "model_parameters": 250729,
+  "feature_schema": {
+    "path": "feature_schema.json",
+    "sha256": "49a7fc6ee40b7b36c810a78d7b10bf05b518bb60aa230e743fc341d11e9ec705",
+    "size": 41431
+  },
+  "runtime": {
+    "diagnostics": {
+      "python": "3.13.16",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "cpu_quota": null,
+      "cpu_quota_source": "/sys/fs/cgroup/cpu.max",
+      "effective_cores": 12,
+      "available_ram": 85917589504,
+      "shared_memory_free": 43708841984,
+      "local_disk_free": 228882063360,
+      "open_file_limit": 1048576,
+      "cuda_available": true,
+      "driver": "580.82.07",
+      "torch_cuda": "13.0",
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "torch-geometric": "2.8.1",
+        "torch-scatter": "2.1.2",
+        "torch-sparse": "0.6.18",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "pyarrow": "23.0.1",
+        "scikit-learn": "1.6.1",
+        "PyYAML": "6.0.4",
+        "psutil": "5.9.5"
+      },
+      "device": "cuda",
+      "graph_reduction_ok": true,
+      "pyg_extension_probe": true,
+      "pyg_setup_status": null,
+      "accelerator": "NVIDIA A100-SXM4-40GB",
+      "vram_total": 42405855232,
+      "vram_available": 41875341312,
+      "compute_capability": [
+        8,
+        0
+      ],
+      "output_readback_ok": true,
+      "previous_environment_changes": {}
+    },
+    "settings": {
+      "train": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": true,
+        "prefetch": 2
+      },
+      "inference": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2
+      }
+    },
+    "measurements": {
+      "train": [
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": false,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.9381952039984753,
+          "median_tx_per_second": 6474.499846331426,
+          "ram_bytes": 3286790144,
+          "vram_bytes": 1449290240
+        },
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": true,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.6542159529999481,
+          "median_tx_per_second": 7068.874644264293,
+          "ram_bytes": 3754930176,
+          "vram_bytes": 1449756160
+        }
+      ],
+      "inference": [
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": false,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.9861016649956582,
+          "median_tx_per_second": 5312.319653097862,
+          "ram_bytes": 3765284864,
+          "vram_bytes": 458311680
+        },
+        {
+          "workers": 8,
+          "microbatch": 512,
+          "pin_memory": true,
+          "prefetch": 2,
+          "worker_and_first_read_seconds": 0.6429751140021835,
+          "median_tx_per_second": 4731.113857598268,
+          "ram_bytes": 3765284864,
+          "vram_bytes": 458311680
+        }
+      ]
+    },
+    "feature_seconds": {
+      "base_ports_s": 34.5615619670001,
+      "vertex_s": 1819.1925369480014
+    },
+    "current_settings": {
+      "train": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": true,
+        "prefetch": 2
+      },
+      "inference": {
+        "workers": 8,
+        "microbatch": 512,
+        "pin_memory": false,
+        "prefetch": 2
+      }
+    },
+    "observed_peak": {
+      "ram_bytes": 4212436992,
+      "vram_bytes": 1623893504
+    },
+    "final_inference_settings": {
+      "workers": 8,
+      "microbatch": 512,
+      "pin_memory": false,
+      "prefetch": 2
+    }
+  },
+  "checkpoints": {
+    "best": {
+      "id": "best-000003200-1796753884255056011-88bf4807",
+      "kind": "best",
+      "step": 3200,
+      "epoch": 99,
+      "next_batch": 256,
+      "created_at": "2026-12-08T18:18:04.280495+00:00",
+      "serial": 1796753884255056011,
+      "identity": {
+        "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+        "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+        "source_sha256": "ca57bbf889c18da22ea002b6af58e141c43834a30ee03a418a9ff66f665eee6c",
+        "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+        "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+        "config_hash": "5133ca0cbcacc0f4375893e0fab192e346d125ccfb3b5eb88668352b4fa87920",
+        "feature_schema_sha256": "c2a19ef102c544245634ddf316a90c9de88f4439b9cb4bb58c3b1826b0fd31bf"
+      },
+      "file": "best-000003200-1796753884255056011-88bf4807.pt",
+      "sha256": "342cf22c79b17023c55431d9cdfa288f449958f6d0f4c46d374203653e1973b8",
+      "size": 3678102
+    },
+    "last": {
+      "id": "last-000006400-1796764453982890981-6b0a1682",
+      "kind": "last",
+      "step": 6400,
+      "epoch": 200,
+      "next_batch": 0,
+      "created_at": "2026-12-08T21:14:14.008977+00:00",
+      "serial": 1796764453982890981,
+      "identity": {
+        "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+        "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+        "source_sha256": "ca57bbf889c18da22ea002b6af58e141c43834a30ee03a418a9ff66f665eee6c",
+        "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+        "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+        "config_hash": "5133ca0cbcacc0f4375893e0fab192e346d125ccfb3b5eb88668352b4fa87920",
+        "feature_schema_sha256": "c2a19ef102c544245634ddf316a90c9de88f4439b9cb4bb58c3b1826b0fd31bf"
+      },
+      "file": "last-000006400-1796764453982890981-6b0a1682.pt",
+      "sha256": "0b5172f38094f17f6b3097d76876ea45716f7fd8c9be8e04b30f5b5d7daa408d",
+      "size": 3678998
+    },
+    "final": {
+      "id": "final-000006400-1796764454162398162-a0b8b432",
+      "kind": "final",
+      "step": 6400,
+      "epoch": 200,
+      "next_batch": 0,
+      "created_at": "2026-12-08T21:14:14.187867+00:00",
+      "serial": 1796764454162398162,
+      "identity": {
+        "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+        "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+        "source_sha256": "ca57bbf889c18da22ea002b6af58e141c43834a30ee03a418a9ff66f665eee6c",
+        "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+        "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+        "config_hash": "5133ca0cbcacc0f4375893e0fab192e346d125ccfb3b5eb88668352b4fa87920",
+        "feature_schema_sha256": "c2a19ef102c544245634ddf316a90c9de88f4439b9cb4bb58c3b1826b0fd31bf"
+      },
+      "file": "final-000006400-1796764454162398162-a0b8b432.pt",
+      "sha256": "b3ca99197e1326aeb794fde28f8ff1367eb2f9b8a40f0f5ca928724bcd734516",
+      "size": 3679347
+    }
+  },
+  "predictions": {
+    "path": "evaluation/test_predictions.parquet",
+    "sha256": "6c0e935b16f26b5559c9b816e5d55dd7d34cbaaf0817d845a10ae9698681c78f",
+    "size": 7058865
+  },
+  "metrics": {
+    "path": "evaluation/test_metrics.json",
+    "sha256": "9560c780d29736842050fdaa98d51495a6998033fe9fed278860e1fcc40d6a0c",
+    "size": 281
+  }
+}

@@ -1,0 +1,2 @@
+variant,seed,best_epoch,val_f1,test_n,test_positive_n,TP,FP,FN,TN,precision,recall,threshold,F1,AP,train_seconds,validation_seconds,inference_seconds,train_transactions_per_second,inference_transactions_per_second,peak_ram_bytes,peak_vram_bytes
+T,42,1,0.2857142857142857,8,2,2,6,0,0,0.25,1.0,0.5,0.4,0.41666666666666663,1.7356682059997866,0.5478566620000151,0.21177241100002675,36.87340689814299,37.77640327284648,12156878848,71691776

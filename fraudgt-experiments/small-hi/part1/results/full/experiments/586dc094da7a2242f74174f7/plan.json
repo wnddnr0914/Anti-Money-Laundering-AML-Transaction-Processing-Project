@@ -1,0 +1,53 @@
+{
+  "plan_id": "586dc094da7a2242f74174f7",
+  "data_id": "669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40",
+  "split_sha256": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+  "source_sha256": "ca57bbf889c18da22ea002b6af58e141c43834a30ee03a418a9ff66f665eee6c",
+  "validation_ids_sha256": "f07af43a4a96976d6e739af83eae3533d5c2c26aeeef892628a74dc6a2c52323",
+  "config_sha256": "c85cf079ba1f5dc06bd20c456546ff3285432ed43a6e2e575a28d1d2102386b2",
+  "mode": "full",
+  "runs": [
+    {
+      "run_id": "586dc094da7a2242f74174f7-M",
+      "run_path": "runs/586dc094da7a2242f74174f7-M",
+      "variant": "M",
+      "seed": 42,
+      "motif": true,
+      "vertex": false,
+      "config_hash": "cd926d249adc7344142457e1ba045d8820f51a7511cfeba2e9759b8b6c16fd52",
+      "feature_schema_sha256": "9eab86c13ff08248aa4c2fdb46e1c619b78ee638ce35e1eb275366df5164c76f",
+      "status": "pending",
+      "remaining_seconds_estimate": null
+    },
+    {
+      "run_id": "586dc094da7a2242f74174f7-B5",
+      "run_path": "runs/586dc094da7a2242f74174f7-B5",
+      "variant": "B5",
+      "seed": 42,
+      "motif": false,
+      "vertex": false,
+      "config_hash": "120bc1eb2964ed2a733133e262bd7bcffbdfd3132e994912d622f7d505519032",
+      "feature_schema_sha256": "b8bb2648ea3da5a2bcfbef70c4c1bbc94ec17d98e683ab6bcf1b5881a3f91d10",
+      "status": "pending",
+      "remaining_seconds_estimate": null
+    },
+    {
+      "run_id": "586dc094da7a2242f74174f7-V",
+      "run_path": "runs/586dc094da7a2242f74174f7-V",
+      "variant": "V",
+      "seed": 42,
+      "motif": false,
+      "vertex": true,
+      "config_hash": "5133ca0cbcacc0f4375893e0fab192e346d125ccfb3b5eb88668352b4fa87920",
+      "feature_schema_sha256": "c2a19ef102c544245634ddf316a90c9de88f4439b9cb4bb58c3b1826b0fd31bf",
+      "status": "complete",
+      "remaining_seconds_estimate": 0
+    }
+  ],
+  "created_at": "2026-12-08T14:56:36.785663+00:00",
+  "maximum_epochs": 500,
+  "maximum_rows_per_training_epoch": 524288,
+  "runtime_estimate": "Available after the first measured training epoch",
+  "measured_remaining_seconds": 0,
+  "runs_without_estimate": 2
+}

@@ -1,0 +1,13 @@
+{
+  "schemas": [
+    "feature_schema_B5.json",
+    "feature_schema_M.json",
+    "feature_schema_V.json"
+  ],
+  "verified_feature_blocks": [
+    "base-ports-58deeba9804ca0400b7f8bc33d12f79e25d49589f8ae1b6e6d48d3bbea220e9f",
+    "motif-971dd9b03d35ae2c68f7e80a0de14fa9f03e9fc6227a2f17d7e5cf589207c86f",
+    "vertex-971dd9b03d35ae2c68f7e80a0de14fa9f03e9fc6227a2f17d7e5cf589207c86f"
+  ],
+  "local_feature_cache": "features/*.npy"
+}

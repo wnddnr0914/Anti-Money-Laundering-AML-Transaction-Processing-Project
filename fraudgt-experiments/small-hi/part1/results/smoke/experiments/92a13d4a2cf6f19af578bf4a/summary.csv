@@ -1,0 +1,4 @@
+variant,motif,vertex,seed,run_id,status,test_f1,AP,B5_run_id,delta_f1_pp
+M,True,False,42,92a13d4a2cf6f19af578bf4a-M,complete,0.5,0.75,92a13d4a2cf6f19af578bf4a-B5,0.0
+B5,False,False,42,92a13d4a2cf6f19af578bf4a-B5,complete,0.5,0.8333333333333333,92a13d4a2cf6f19af578bf4a-B5,0.0
+V,False,True,42,92a13d4a2cf6f19af578bf4a-V,complete,0.2857142857142857,0.41666666666666663,92a13d4a2cf6f19af578bf4a-B5,-21.42857142857143

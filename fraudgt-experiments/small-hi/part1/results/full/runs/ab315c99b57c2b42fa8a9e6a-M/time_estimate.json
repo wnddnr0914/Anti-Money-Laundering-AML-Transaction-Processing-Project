@@ -1,0 +1,7 @@
+{
+  "training_seconds": 23088.526829002116,
+  "validation_seconds": 3090.313742864939,
+  "inference_seconds": 57.55555247776103,
+  "estimated_at": "2026-12-07T01:53:54.873569+00:00",
+  "total_seconds": 26236.396124344818
+}

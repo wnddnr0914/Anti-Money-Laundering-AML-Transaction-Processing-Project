@@ -1,0 +1,2 @@
+variant,seed,best_epoch,val_f1,test_n,test_positive_n,TP,FP,FN,TN,precision,recall,F1,AP,threshold,missing_metric_reason,training_seconds,validation_seconds,checkpoint_seconds,inference_seconds,inference_tx_per_second,training_tx_per_second,ram_bytes,vram_bytes
+B5,42,1,0.3333333333333333,6,2,2,4,0,0,0.3333333333333333,1.0,0.5,0.8333333333333333,0.5,,0.47087676600006034,0.03255938300000594,0.6322474930000226,0.015938455999986445,376.44800726024545,106.18489509417331,1601904640,71910912

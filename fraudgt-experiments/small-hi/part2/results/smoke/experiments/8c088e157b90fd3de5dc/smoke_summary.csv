@@ -1,0 +1,3 @@
+variant,M,V,T,seed,run_id,status,test_f1,AP,b5_run_id,b5_test_f1,delta_f1_pp
+T,False,False,True,42,8c088e157b90fd3de5dc-T-42,complete,0.4,0.41666666666666663,,,
+MVT,True,True,True,42,8c088e157b90fd3de5dc-MVT-42,complete,0.4,0.41666666666666663,,,

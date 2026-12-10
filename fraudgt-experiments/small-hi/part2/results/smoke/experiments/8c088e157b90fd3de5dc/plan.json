@@ -1,0 +1,115 @@
+{
+  "created_at": "2026-12-09T06:23:44.466128+00:00",
+  "data_sha256": "347115041af07f7802ab6f0778629bd9a138ac8acd6e3f62dffca4e5decc6908",
+  "effective_config": {
+    "accumulation": 8,
+    "accumulation_rule": "upstream_it_plus_1",
+    "attention_dropout": 0.3,
+    "attention_mask": "Edge",
+    "batch_size": 4,
+    "checkpoint_epochs": 10,
+    "checkpoint_seconds": 900,
+    "checkpoint_steps": 100,
+    "class_weights": [
+      1,
+      6
+    ],
+    "clip_norm": 1.0,
+    "dropout": 0.2,
+    "early_stopping_patience_epochs": 100,
+    "ego_id": true,
+    "epochs": 2,
+    "eval_period": 10,
+    "fanouts": [
+      4,
+      4
+    ],
+    "ffn": "Type",
+    "gt_batch_norm": false,
+    "gt_layer_norm": true,
+    "heads": 8,
+    "hidden_dim": 64,
+    "input_dropout": 0.0,
+    "layers": 2,
+    "learning_rate": 0.001,
+    "loss": "sample_weighted_bce_with_logits",
+    "optimizer": "AdamW",
+    "optimizer_groups": "upstream_one_pass_named_parameter_filter",
+    "ports": true,
+    "post_layers": 2,
+    "precision": "FP32",
+    "residual": "Fixed",
+    "reverse_mp": true,
+    "scheduler": "cosine_with_warmup",
+    "seed": 42,
+    "smoke": true,
+    "split": [
+      70,
+      15,
+      15
+    ],
+    "threshold": 0.5,
+    "time_dim": 16,
+    "train_batches": 8,
+    "upstream_commit": "f88db9dc003a6f521a90631c4741541686043119",
+    "val_batches": 4,
+    "variants": [
+      "T",
+      "MVT"
+    ],
+    "warmup_epochs": 1,
+    "weight_decay": 1e-05
+  },
+  "feature_fingerprint": "c612d7ddad399598968087df0b831c7cfbf38698b3de31fb2b900ecc0d8aa4e4",
+  "implementation_sha256": "519701c0ac016a45c9ff70741006fc82e8ec8b645c62ccdbc637810dd4db3845",
+  "mode": "smoke",
+  "override_yaml_sha256": "9caec86ac19a593c77bab5cadc1d2687d6bf0d7a40ffb75f09439278c7dab403",
+  "plan_id": "8c088e157b90fd3de5dc",
+  "runs": [
+    {
+      "config_hash": "de4abc650881560d4a78a6410af2785951515a21930632d297ba45f9d78c2202",
+      "path": "smoke/runs/8c088e157b90fd3de5dc-T-42",
+      "progress": {
+        "best_epoch": 1,
+        "best_val_f1": 0.2857142857142857,
+        "early_stopped": false,
+        "epoch": 2,
+        "estimated_remaining_seconds": 0.3652377746666768,
+        "last_epoch_seconds": 0.9627048970000374,
+        "step": 2
+      },
+      "run_id": "8c088e157b90fd3de5dc-T-42",
+      "seed": 42,
+      "status": "complete",
+      "variant": "T"
+    },
+    {
+      "config_hash": "d4a801ef5a87f6f4b5b01b03b386c546c7beaabeb9e9141c9a204143679b64bc",
+      "path": "smoke/runs/8c088e157b90fd3de5dc-MVT-42",
+      "progress": {
+        "best_epoch": 1,
+        "best_val_f1": 0.2857142857142857,
+        "early_stopped": false,
+        "epoch": 2,
+        "estimated_remaining_seconds": 0.35688924400002026,
+        "last_epoch_seconds": 0.9578378409999573,
+        "step": 2
+      },
+      "run_id": "8c088e157b90fd3de5dc-MVT-42",
+      "seed": 42,
+      "status": "complete",
+      "variant": "MVT"
+    }
+  ],
+  "seed": 42,
+  "source_snapshot": {
+    "path": "source.zip",
+    "sha256": "02504197c54f047bbc75e649c8cd93a4eabb0633022fdbe7bbdd65d63f500630",
+    "size": 45242
+  },
+  "split_fingerprint": "27c2101ef20c1c7abc942b8135f4cacacd45c416adeb1449fdcb936a0a9a7b62",
+  "status": "complete",
+  "upstream_commit": "f88db9dc003a6f521a90631c4741541686043119",
+  "upstream_yaml_sha256": "1cca311ac945341c31591bbd3ee8268b73085c971054d419118216502af93130",
+  "validation_ids_sha256": "296dc80682bcd794d09ece486767c60937730b5b9e5a9b0947b08c3cc710d4e3"
+}

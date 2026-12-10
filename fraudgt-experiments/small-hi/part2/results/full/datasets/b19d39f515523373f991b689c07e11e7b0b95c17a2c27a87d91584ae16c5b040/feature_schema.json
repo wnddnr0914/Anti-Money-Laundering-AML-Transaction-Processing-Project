@@ -1,0 +1,2243 @@
+{
+  "version": 2,
+  "data_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+  "split_fingerprint": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+  "features_sha256": "91cf1b939c17a1370091fc67a235a5433590460e8246bce1a4c41e8515e54a00",
+  "motif_columns": [
+    "scatter_gather_ge_2",
+    "scatter_gather_ge_3",
+    "scatter_gather_ge_4",
+    "scatter_gather_ge_5",
+    "scatter_gather_ge_10",
+    "temporal_cycle_ge_2",
+    "temporal_cycle_ge_3",
+    "temporal_cycle_ge_4",
+    "temporal_cycle_ge_5",
+    "temporal_cycle_ge_6",
+    "temporal_cycle_ge_7",
+    "temporal_cycle_ge_8",
+    "temporal_cycle_ge_9",
+    "temporal_cycle_ge_10",
+    "simple_cycle_ge_2",
+    "simple_cycle_ge_3",
+    "simple_cycle_ge_4",
+    "simple_cycle_ge_5",
+    "simple_cycle_ge_6",
+    "simple_cycle_ge_7",
+    "simple_cycle_ge_8",
+    "simple_cycle_ge_9",
+    "simple_cycle_ge_10"
+  ],
+  "volume_columns": [
+    "source_outgoing_unique_counterparties",
+    "source_outgoing_transactions",
+    "source_outgoing_unique_per_transaction",
+    "source_outgoing_amount_mean",
+    "source_outgoing_amount_sum",
+    "source_outgoing_amount_variance",
+    "source_outgoing_amount_skewness",
+    "source_outgoing_amount_excess_kurtosis",
+    "source_outgoing_time_mean",
+    "source_outgoing_time_sum",
+    "source_outgoing_time_variance",
+    "source_outgoing_time_skewness",
+    "source_outgoing_time_excess_kurtosis",
+    "source_outgoing_amount_samples",
+    "source_incoming_unique_counterparties",
+    "source_incoming_transactions",
+    "source_incoming_unique_per_transaction",
+    "source_incoming_amount_mean",
+    "source_incoming_amount_sum",
+    "source_incoming_amount_variance",
+    "source_incoming_amount_skewness",
+    "source_incoming_amount_excess_kurtosis",
+    "source_incoming_time_mean",
+    "source_incoming_time_sum",
+    "source_incoming_time_variance",
+    "source_incoming_time_skewness",
+    "source_incoming_time_excess_kurtosis",
+    "source_incoming_amount_samples",
+    "destination_outgoing_unique_counterparties",
+    "destination_outgoing_transactions",
+    "destination_outgoing_unique_per_transaction",
+    "destination_outgoing_amount_mean",
+    "destination_outgoing_amount_sum",
+    "destination_outgoing_amount_variance",
+    "destination_outgoing_amount_skewness",
+    "destination_outgoing_amount_excess_kurtosis",
+    "destination_outgoing_time_mean",
+    "destination_outgoing_time_sum",
+    "destination_outgoing_time_variance",
+    "destination_outgoing_time_skewness",
+    "destination_outgoing_time_excess_kurtosis",
+    "destination_outgoing_amount_samples",
+    "destination_incoming_unique_counterparties",
+    "destination_incoming_transactions",
+    "destination_incoming_unique_per_transaction",
+    "destination_incoming_amount_mean",
+    "destination_incoming_amount_sum",
+    "destination_incoming_amount_variance",
+    "destination_incoming_amount_skewness",
+    "destination_incoming_amount_excess_kurtosis",
+    "destination_incoming_time_mean",
+    "destination_incoming_time_sum",
+    "destination_incoming_time_variance",
+    "destination_incoming_time_skewness",
+    "destination_incoming_time_excess_kurtosis",
+    "destination_incoming_amount_samples"
+  ],
+  "variants": {
+    "B5": {
+      "to": {
+        "columns": [
+          "elapsed_seconds",
+          "amount_received",
+          "receiving_currency_code",
+          "payment_format_code",
+          "receiving_port"
+        ],
+        "definitions": [
+          {
+            "name": "elapsed_seconds",
+            "formula": "timestamp minus first timestamp in UTC seconds",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "amount_received",
+            "formula": "Amount Received",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_currency_code",
+            "formula": "past receiving currency code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "payment_format_code",
+            "formula": "past payment format code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_port",
+            "formula": "previously assigned local counterparty port, unknown -1",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          }
+        ],
+        "dimension": 5,
+        "dtype": "float32"
+      },
+      "rev_to": {
+        "columns": [
+          "elapsed_seconds",
+          "amount_received",
+          "receiving_currency_code",
+          "payment_format_code",
+          "sending_port"
+        ],
+        "definitions": [
+          {
+            "name": "elapsed_seconds",
+            "formula": "timestamp minus first timestamp in UTC seconds",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "amount_received",
+            "formula": "Amount Received",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_currency_code",
+            "formula": "past receiving currency code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "payment_format_code",
+            "formula": "past payment format code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "sending_port",
+            "formula": "previously assigned local counterparty port, unknown -1",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          }
+        ],
+        "dimension": 5,
+        "dtype": "float32"
+      }
+    },
+    "T": {
+      "to": {
+        "columns": [
+          "elapsed_seconds",
+          "amount_received",
+          "receiving_currency_code",
+          "payment_format_code",
+          "receiving_port",
+          "relative_time_0",
+          "relative_time_1",
+          "relative_time_2",
+          "relative_time_3",
+          "relative_time_4",
+          "relative_time_5",
+          "relative_time_6",
+          "relative_time_7",
+          "relative_time_8",
+          "relative_time_9",
+          "relative_time_10",
+          "relative_time_11",
+          "relative_time_12",
+          "relative_time_13",
+          "relative_time_14",
+          "relative_time_15"
+        ],
+        "definitions": [
+          {
+            "name": "elapsed_seconds",
+            "formula": "timestamp minus first timestamp in UTC seconds",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "amount_received",
+            "formula": "Amount Received",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_currency_code",
+            "formula": "past receiving currency code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "payment_format_code",
+            "formula": "past payment format code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_port",
+            "formula": "previously assigned local counterparty port, unknown -1",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_0",
+            "formula": "cos(omega[0] * delta_seconds + phase[0])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_1",
+            "formula": "cos(omega[1] * delta_seconds + phase[1])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_2",
+            "formula": "cos(omega[2] * delta_seconds + phase[2])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_3",
+            "formula": "cos(omega[3] * delta_seconds + phase[3])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_4",
+            "formula": "cos(omega[4] * delta_seconds + phase[4])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_5",
+            "formula": "cos(omega[5] * delta_seconds + phase[5])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_6",
+            "formula": "cos(omega[6] * delta_seconds + phase[6])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_7",
+            "formula": "cos(omega[7] * delta_seconds + phase[7])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_8",
+            "formula": "cos(omega[8] * delta_seconds + phase[8])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_9",
+            "formula": "cos(omega[9] * delta_seconds + phase[9])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_10",
+            "formula": "cos(omega[10] * delta_seconds + phase[10])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_11",
+            "formula": "cos(omega[11] * delta_seconds + phase[11])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_12",
+            "formula": "cos(omega[12] * delta_seconds + phase[12])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_13",
+            "formula": "cos(omega[13] * delta_seconds + phase[13])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_14",
+            "formula": "cos(omega[14] * delta_seconds + phase[14])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_15",
+            "formula": "cos(omega[15] * delta_seconds + phase[15])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          }
+        ],
+        "dimension": 21,
+        "dtype": "float32"
+      },
+      "rev_to": {
+        "columns": [
+          "elapsed_seconds",
+          "amount_received",
+          "receiving_currency_code",
+          "payment_format_code",
+          "sending_port",
+          "relative_time_0",
+          "relative_time_1",
+          "relative_time_2",
+          "relative_time_3",
+          "relative_time_4",
+          "relative_time_5",
+          "relative_time_6",
+          "relative_time_7",
+          "relative_time_8",
+          "relative_time_9",
+          "relative_time_10",
+          "relative_time_11",
+          "relative_time_12",
+          "relative_time_13",
+          "relative_time_14",
+          "relative_time_15"
+        ],
+        "definitions": [
+          {
+            "name": "elapsed_seconds",
+            "formula": "timestamp minus first timestamp in UTC seconds",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "amount_received",
+            "formula": "Amount Received",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_currency_code",
+            "formula": "past receiving currency code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "payment_format_code",
+            "formula": "past payment format code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "sending_port",
+            "formula": "previously assigned local counterparty port, unknown -1",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_0",
+            "formula": "cos(omega[0] * delta_seconds + phase[0])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_1",
+            "formula": "cos(omega[1] * delta_seconds + phase[1])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_2",
+            "formula": "cos(omega[2] * delta_seconds + phase[2])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_3",
+            "formula": "cos(omega[3] * delta_seconds + phase[3])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_4",
+            "formula": "cos(omega[4] * delta_seconds + phase[4])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_5",
+            "formula": "cos(omega[5] * delta_seconds + phase[5])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_6",
+            "formula": "cos(omega[6] * delta_seconds + phase[6])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_7",
+            "formula": "cos(omega[7] * delta_seconds + phase[7])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_8",
+            "formula": "cos(omega[8] * delta_seconds + phase[8])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_9",
+            "formula": "cos(omega[9] * delta_seconds + phase[9])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_10",
+            "formula": "cos(omega[10] * delta_seconds + phase[10])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_11",
+            "formula": "cos(omega[11] * delta_seconds + phase[11])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_12",
+            "formula": "cos(omega[12] * delta_seconds + phase[12])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_13",
+            "formula": "cos(omega[13] * delta_seconds + phase[13])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_14",
+            "formula": "cos(omega[14] * delta_seconds + phase[14])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_15",
+            "formula": "cos(omega[15] * delta_seconds + phase[15])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          }
+        ],
+        "dimension": 21,
+        "dtype": "float32"
+      }
+    },
+    "MVT": {
+      "to": {
+        "columns": [
+          "elapsed_seconds",
+          "amount_received",
+          "receiving_currency_code",
+          "payment_format_code",
+          "receiving_port",
+          "scatter_gather_ge_2",
+          "scatter_gather_ge_3",
+          "scatter_gather_ge_4",
+          "scatter_gather_ge_5",
+          "scatter_gather_ge_10",
+          "temporal_cycle_ge_2",
+          "temporal_cycle_ge_3",
+          "temporal_cycle_ge_4",
+          "temporal_cycle_ge_5",
+          "temporal_cycle_ge_6",
+          "temporal_cycle_ge_7",
+          "temporal_cycle_ge_8",
+          "temporal_cycle_ge_9",
+          "temporal_cycle_ge_10",
+          "simple_cycle_ge_2",
+          "simple_cycle_ge_3",
+          "simple_cycle_ge_4",
+          "simple_cycle_ge_5",
+          "simple_cycle_ge_6",
+          "simple_cycle_ge_7",
+          "simple_cycle_ge_8",
+          "simple_cycle_ge_9",
+          "simple_cycle_ge_10",
+          "source_outgoing_unique_counterparties",
+          "source_outgoing_transactions",
+          "source_outgoing_unique_per_transaction",
+          "source_outgoing_amount_mean",
+          "source_outgoing_amount_sum",
+          "source_outgoing_amount_variance",
+          "source_outgoing_amount_skewness",
+          "source_outgoing_amount_excess_kurtosis",
+          "source_outgoing_time_mean",
+          "source_outgoing_time_sum",
+          "source_outgoing_time_variance",
+          "source_outgoing_time_skewness",
+          "source_outgoing_time_excess_kurtosis",
+          "source_outgoing_amount_samples",
+          "source_incoming_unique_counterparties",
+          "source_incoming_transactions",
+          "source_incoming_unique_per_transaction",
+          "source_incoming_amount_mean",
+          "source_incoming_amount_sum",
+          "source_incoming_amount_variance",
+          "source_incoming_amount_skewness",
+          "source_incoming_amount_excess_kurtosis",
+          "source_incoming_time_mean",
+          "source_incoming_time_sum",
+          "source_incoming_time_variance",
+          "source_incoming_time_skewness",
+          "source_incoming_time_excess_kurtosis",
+          "source_incoming_amount_samples",
+          "destination_outgoing_unique_counterparties",
+          "destination_outgoing_transactions",
+          "destination_outgoing_unique_per_transaction",
+          "destination_outgoing_amount_mean",
+          "destination_outgoing_amount_sum",
+          "destination_outgoing_amount_variance",
+          "destination_outgoing_amount_skewness",
+          "destination_outgoing_amount_excess_kurtosis",
+          "destination_outgoing_time_mean",
+          "destination_outgoing_time_sum",
+          "destination_outgoing_time_variance",
+          "destination_outgoing_time_skewness",
+          "destination_outgoing_time_excess_kurtosis",
+          "destination_outgoing_amount_samples",
+          "destination_incoming_unique_counterparties",
+          "destination_incoming_transactions",
+          "destination_incoming_unique_per_transaction",
+          "destination_incoming_amount_mean",
+          "destination_incoming_amount_sum",
+          "destination_incoming_amount_variance",
+          "destination_incoming_amount_skewness",
+          "destination_incoming_amount_excess_kurtosis",
+          "destination_incoming_time_mean",
+          "destination_incoming_time_sum",
+          "destination_incoming_time_variance",
+          "destination_incoming_time_skewness",
+          "destination_incoming_time_excess_kurtosis",
+          "destination_incoming_amount_samples",
+          "relative_time_0",
+          "relative_time_1",
+          "relative_time_2",
+          "relative_time_3",
+          "relative_time_4",
+          "relative_time_5",
+          "relative_time_6",
+          "relative_time_7",
+          "relative_time_8",
+          "relative_time_9",
+          "relative_time_10",
+          "relative_time_11",
+          "relative_time_12",
+          "relative_time_13",
+          "relative_time_14",
+          "relative_time_15"
+        ],
+        "definitions": [
+          {
+            "name": "elapsed_seconds",
+            "formula": "timestamp minus first timestamp in UTC seconds",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "amount_received",
+            "formula": "Amount Received",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_currency_code",
+            "formula": "past receiving currency code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "payment_format_code",
+            "formula": "past payment format code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_port",
+            "formula": "previously assigned local counterparty port, unknown -1",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_2",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [2, 3)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_3",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [3, 4)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_4",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [4, 5)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_5",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [5, 10)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_10",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [10, infinity)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_2",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [2, 3)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_3",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [3, 4)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_4",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [4, 5)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_5",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [5, 6)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_6",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [6, 7)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_7",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [7, 8)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_8",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [8, 9)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_9",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [9, 10)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_10",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [10, infinity)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_2",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [2, 3)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_3",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [3, 4)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_4",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [4, 5)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_5",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [5, 6)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_6",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [6, 7)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_7",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [7, 8)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_8",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [8, 9)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_9",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [9, 10)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_10",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [10, infinity)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_0",
+            "formula": "cos(omega[0] * delta_seconds + phase[0])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_1",
+            "formula": "cos(omega[1] * delta_seconds + phase[1])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_2",
+            "formula": "cos(omega[2] * delta_seconds + phase[2])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_3",
+            "formula": "cos(omega[3] * delta_seconds + phase[3])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_4",
+            "formula": "cos(omega[4] * delta_seconds + phase[4])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_5",
+            "formula": "cos(omega[5] * delta_seconds + phase[5])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_6",
+            "formula": "cos(omega[6] * delta_seconds + phase[6])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_7",
+            "formula": "cos(omega[7] * delta_seconds + phase[7])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_8",
+            "formula": "cos(omega[8] * delta_seconds + phase[8])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_9",
+            "formula": "cos(omega[9] * delta_seconds + phase[9])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_10",
+            "formula": "cos(omega[10] * delta_seconds + phase[10])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_11",
+            "formula": "cos(omega[11] * delta_seconds + phase[11])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_12",
+            "formula": "cos(omega[12] * delta_seconds + phase[12])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_13",
+            "formula": "cos(omega[13] * delta_seconds + phase[13])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_14",
+            "formula": "cos(omega[14] * delta_seconds + phase[14])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_15",
+            "formula": "cos(omega[15] * delta_seconds + phase[15])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          }
+        ],
+        "dimension": 100,
+        "dtype": "float32"
+      },
+      "rev_to": {
+        "columns": [
+          "elapsed_seconds",
+          "amount_received",
+          "receiving_currency_code",
+          "payment_format_code",
+          "sending_port",
+          "scatter_gather_ge_2",
+          "scatter_gather_ge_3",
+          "scatter_gather_ge_4",
+          "scatter_gather_ge_5",
+          "scatter_gather_ge_10",
+          "temporal_cycle_ge_2",
+          "temporal_cycle_ge_3",
+          "temporal_cycle_ge_4",
+          "temporal_cycle_ge_5",
+          "temporal_cycle_ge_6",
+          "temporal_cycle_ge_7",
+          "temporal_cycle_ge_8",
+          "temporal_cycle_ge_9",
+          "temporal_cycle_ge_10",
+          "simple_cycle_ge_2",
+          "simple_cycle_ge_3",
+          "simple_cycle_ge_4",
+          "simple_cycle_ge_5",
+          "simple_cycle_ge_6",
+          "simple_cycle_ge_7",
+          "simple_cycle_ge_8",
+          "simple_cycle_ge_9",
+          "simple_cycle_ge_10",
+          "destination_outgoing_unique_counterparties",
+          "destination_outgoing_transactions",
+          "destination_outgoing_unique_per_transaction",
+          "destination_outgoing_amount_mean",
+          "destination_outgoing_amount_sum",
+          "destination_outgoing_amount_variance",
+          "destination_outgoing_amount_skewness",
+          "destination_outgoing_amount_excess_kurtosis",
+          "destination_outgoing_time_mean",
+          "destination_outgoing_time_sum",
+          "destination_outgoing_time_variance",
+          "destination_outgoing_time_skewness",
+          "destination_outgoing_time_excess_kurtosis",
+          "destination_outgoing_amount_samples",
+          "destination_incoming_unique_counterparties",
+          "destination_incoming_transactions",
+          "destination_incoming_unique_per_transaction",
+          "destination_incoming_amount_mean",
+          "destination_incoming_amount_sum",
+          "destination_incoming_amount_variance",
+          "destination_incoming_amount_skewness",
+          "destination_incoming_amount_excess_kurtosis",
+          "destination_incoming_time_mean",
+          "destination_incoming_time_sum",
+          "destination_incoming_time_variance",
+          "destination_incoming_time_skewness",
+          "destination_incoming_time_excess_kurtosis",
+          "destination_incoming_amount_samples",
+          "source_outgoing_unique_counterparties",
+          "source_outgoing_transactions",
+          "source_outgoing_unique_per_transaction",
+          "source_outgoing_amount_mean",
+          "source_outgoing_amount_sum",
+          "source_outgoing_amount_variance",
+          "source_outgoing_amount_skewness",
+          "source_outgoing_amount_excess_kurtosis",
+          "source_outgoing_time_mean",
+          "source_outgoing_time_sum",
+          "source_outgoing_time_variance",
+          "source_outgoing_time_skewness",
+          "source_outgoing_time_excess_kurtosis",
+          "source_outgoing_amount_samples",
+          "source_incoming_unique_counterparties",
+          "source_incoming_transactions",
+          "source_incoming_unique_per_transaction",
+          "source_incoming_amount_mean",
+          "source_incoming_amount_sum",
+          "source_incoming_amount_variance",
+          "source_incoming_amount_skewness",
+          "source_incoming_amount_excess_kurtosis",
+          "source_incoming_time_mean",
+          "source_incoming_time_sum",
+          "source_incoming_time_variance",
+          "source_incoming_time_skewness",
+          "source_incoming_time_excess_kurtosis",
+          "source_incoming_amount_samples",
+          "relative_time_0",
+          "relative_time_1",
+          "relative_time_2",
+          "relative_time_3",
+          "relative_time_4",
+          "relative_time_5",
+          "relative_time_6",
+          "relative_time_7",
+          "relative_time_8",
+          "relative_time_9",
+          "relative_time_10",
+          "relative_time_11",
+          "relative_time_12",
+          "relative_time_13",
+          "relative_time_14",
+          "relative_time_15"
+        ],
+        "definitions": [
+          {
+            "name": "elapsed_seconds",
+            "formula": "timestamp minus first timestamp in UTC seconds",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "amount_received",
+            "formula": "Amount Received",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "receiving_currency_code",
+            "formula": "past receiving currency code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "payment_format_code",
+            "formula": "past payment format code, newly observed -1",
+            "scale": "z-score from prior timestamps, sample standard deviation, denominator 1 for n<2 or zero variance",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "sending_port",
+            "formula": "previously assigned local counterparty port, unknown -1",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_2",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [2, 3)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_3",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [3, 4)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_4",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [4, 5)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_5",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [5, 10)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "scatter_gather_ge_10",
+            "formula": "patterns containing the query, binned by distinct intermediate accounts; range [10, infinity)",
+            "scale": "log1p",
+            "window_seconds": 21600,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_2",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [2, 3)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_3",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [3, 4)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_4",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [4, 5)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_5",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [5, 6)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_6",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [6, 7)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_7",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [7, 8)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_8",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [8, 9)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_9",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [9, 10)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "temporal_cycle_ge_10",
+            "formula": "simple cycles closed by the query with strictly increasing prior edge times, binned by edge count; range [10, infinity)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_2",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [2, 3)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_3",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [3, 4)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_4",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [4, 5)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_5",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [5, 6)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_6",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [6, 7)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_7",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [7, 8)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_8",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [8, 9)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_9",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [9, 10)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "simple_cycle_ge_10",
+            "formula": "directed simple cycles containing the query of at most 10 edges, binned by edge count; range [10, infinity)",
+            "scale": "log1p",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_outgoing_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "destination_incoming_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_outgoing_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_unique_counterparties",
+            "formula": "number of distinct counterparties",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_transactions",
+            "formula": "number of transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_unique_per_transaction",
+            "formula": "distinct counterparties / transactions",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_mean",
+            "formula": "population mean of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_sum",
+            "formula": "population sum of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_variance",
+            "formula": "population variance of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_skewness",
+            "formula": "population skewness of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_excess_kurtosis",
+            "formula": "population excess_kurtosis of Amount Received in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_mean",
+            "formula": "population mean of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_sum",
+            "formula": "population sum of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_variance",
+            "formula": "population variance of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_skewness",
+            "formula": "population skewness of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_time_excess_kurtosis",
+            "formula": "population excess_kurtosis of seconds since the first observed timestamp",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "source_incoming_amount_samples",
+            "formula": "number of transactions in current receiving currency",
+            "scale": "z-score using prior timestamps and sample standard deviation; denominator 1 for n<2 or zero variance",
+            "window_seconds": 86400,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_0",
+            "formula": "cos(omega[0] * delta_seconds + phase[0])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_1",
+            "formula": "cos(omega[1] * delta_seconds + phase[1])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_2",
+            "formula": "cos(omega[2] * delta_seconds + phase[2])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_3",
+            "formula": "cos(omega[3] * delta_seconds + phase[3])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_4",
+            "formula": "cos(omega[4] * delta_seconds + phase[4])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_5",
+            "formula": "cos(omega[5] * delta_seconds + phase[5])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_6",
+            "formula": "cos(omega[6] * delta_seconds + phase[6])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_7",
+            "formula": "cos(omega[7] * delta_seconds + phase[7])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_8",
+            "formula": "cos(omega[8] * delta_seconds + phase[8])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_9",
+            "formula": "cos(omega[9] * delta_seconds + phase[9])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_10",
+            "formula": "cos(omega[10] * delta_seconds + phase[10])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_11",
+            "formula": "cos(omega[11] * delta_seconds + phase[11])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_12",
+            "formula": "cos(omega[12] * delta_seconds + phase[12])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_13",
+            "formula": "cos(omega[13] * delta_seconds + phase[13])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_14",
+            "formula": "cos(omega[14] * delta_seconds + phase[14])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          },
+          {
+            "name": "relative_time_15",
+            "formula": "cos(omega[15] * delta_seconds + phase[15])",
+            "scale": "identity",
+            "window_seconds": null,
+            "dtype": "float32"
+          }
+        ],
+        "dimension": 100,
+        "dtype": "float32"
+      }
+    }
+  },
+  "query_relation": "to",
+  "nodes": {
+    "columns": [
+      "constant",
+      "ego"
+    ],
+    "dtype": "float32"
+  },
+  "base": {
+    "scale": "past-only sample z-score using committed category codes",
+    "initial": 0,
+    "missing_category": -1,
+    "elapsed_seconds": "timestamp - first timestamp, in UTC seconds"
+  },
+  "ports": {
+    "first_unseen": -1,
+    "registration": "after timestamp group, sorted by counterparty key"
+  },
+  "motif": {
+    "transform": "log1p",
+    "bins": {
+      "scatter_gather": [
+        2,
+        3,
+        4,
+        5,
+        10
+      ],
+      "temporal_cycle": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "simple_cycle": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "window": "open",
+    "max_simple_cycle_length": 10,
+    "window_seconds": {
+      "scatter_gather": 21600,
+      "temporal_cycle": 86400,
+      "simple_cycle": 86400
+    }
+  },
+  "volume": {
+    "window_seconds": 86400,
+    "window": "open",
+    "scale": "past-only sample z-score",
+    "amounts": "Amount Received in query receiving currency",
+    "empty": 0,
+    "moments": "population",
+    "block_order": [
+      "sender_out",
+      "sender_in",
+      "receiver_out",
+      "receiver_in"
+    ]
+  },
+  "time": {
+    "formula": "cos(omega * (query_timestamp - timestamp) + phase)",
+    "scale": "seconds",
+    "dimension": 16,
+    "initial_omega": "10 ** (-9 * k / 15)",
+    "initial_phase": 0,
+    "learnable": true
+  },
+  "feature_fingerprint": "5e596a2a68f2a876ccf88bad175c74771117eab667fdf272d198a717abe2988a"
+}

@@ -1,0 +1,34 @@
+{
+  "version": 2,
+  "data_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+  "split_fingerprint": "10244eab9ee69d065e1af4e29e90a2bf18fd4edce45fd24ea336a2788a860fb0",
+  "feature_fingerprint": "5e596a2a68f2a876ccf88bad175c74771117eab667fdf272d198a717abe2988a",
+  "source": "/content/drive/MyDrive/FraudGT/HI-Small_Trans.csv",
+  "shared_features": "/content/drive/MyDrive/FraudGT/datasets/669c1ea30750aab0c86ab23e9345edbca9c243b09664ff9502308b0cb677ff40/features",
+  "local_arrays": [
+    "amount_paid.npy",
+    "amount_received.npy",
+    "base.npy",
+    "dst.npy",
+    "edge_id.npy",
+    "incoming_offsets.npy",
+    "incoming_rows.npy",
+    "incoming_timestamps.npy",
+    "labels.npy",
+    "outgoing_offsets.npy",
+    "outgoing_rows.npy",
+    "outgoing_timestamps.npy",
+    "payment_currency.npy",
+    "payment_format.npy",
+    "ports.npy",
+    "receiving_currency.npy",
+    "split_codes.npy",
+    "src.npy",
+    "timestamp.npy"
+  ],
+  "metadata": [
+    "keys.json"
+  ],
+  "preprocessing_shards": "preprocess/v2-b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040-1",
+  "restore": "Rebuild local arrays using the source CSV and optional shared M/V Parquet with matching SHA-256."
+}
