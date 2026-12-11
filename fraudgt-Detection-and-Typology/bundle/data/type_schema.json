@@ -1,0 +1,40 @@
+{
+  "type_names": [
+    "Behavioural_Change_1",
+    "Behavioural_Change_2",
+    "Bipartite",
+    "Cash_Withdrawal",
+    "Cycle",
+    "Deposit-Send",
+    "Fan_In",
+    "Fan_Out",
+    "Gather-Scatter",
+    "Layered_Fan_In",
+    "Layered_Fan_Out",
+    "Over-Invoicing",
+    "Scatter-Gather",
+    "Single_large",
+    "Smurfing",
+    "Stacked Bipartite",
+    "Structuring"
+  ],
+  "id_to_name": {
+    "0": "Behavioural_Change_1",
+    "1": "Behavioural_Change_2",
+    "2": "Bipartite",
+    "3": "Cash_Withdrawal",
+    "4": "Cycle",
+    "5": "Deposit-Send",
+    "6": "Fan_In",
+    "7": "Fan_Out",
+    "8": "Gather-Scatter",
+    "9": "Layered_Fan_In",
+    "10": "Layered_Fan_Out",
+    "11": "Over-Invoicing",
+    "12": "Scatter-Gather",
+    "13": "Single_large",
+    "14": "Smurfing",
+    "15": "Stacked Bipartite",
+    "16": "Structuring"
+  }
+}

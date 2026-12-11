@@ -1,0 +1,100 @@
+{
+  "identity": {
+    "model_sha256": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+    "seed": 42,
+    "epochs": 30,
+    "patience": 5,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "loss": "weighted CE, original inverse-sqrt Train class frequencies",
+    "dropout": 0.2,
+    "selection": "maximum full-Val positive-target macro F1; original baseline included",
+    "train_sampler_round": 0,
+    "train_data": "all 6764 actual positive Train targets, normal and abnormal context",
+    "native_implementation": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+    "readout_source": "3cbecfa1cc63c888c22c66724984334a3a2a90ae3b68989ff547cbef70a2b84c",
+    "original_backbone_and_both_heads_frozen": true
+  },
+  "candidates": [
+    {
+      "variant": "saved_baseline",
+      "val_macro_f1": 0.5251241027478203
+    },
+    {
+      "identity": {
+        "model_sha256": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+        "seed": 42,
+        "epochs": 30,
+        "patience": 5,
+        "batch_size": 64,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "loss": "weighted CE, original inverse-sqrt Train class frequencies",
+        "dropout": 0.2,
+        "selection": "maximum full-Val positive-target macro F1; original baseline included",
+        "train_sampler_round": 0,
+        "train_data": "all 6764 actual positive Train targets, normal and abnormal context",
+        "native_implementation": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+        "readout_source": "3cbecfa1cc63c888c22c66724984334a3a2a90ae3b68989ff547cbef70a2b84c",
+        "original_backbone_and_both_heads_frozen": true
+      },
+      "variant": "target_only",
+      "val_macro_f1": 0.5331766721624055,
+      "best_epoch": 3,
+      "epochs_completed": 8
+    },
+    {
+      "identity": {
+        "model_sha256": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+        "seed": 42,
+        "epochs": 30,
+        "patience": 5,
+        "batch_size": 64,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "loss": "weighted CE, original inverse-sqrt Train class frequencies",
+        "dropout": 0.2,
+        "selection": "maximum full-Val positive-target macro F1; original baseline included",
+        "train_sampler_round": 0,
+        "train_data": "all 6764 actual positive Train targets, normal and abnormal context",
+        "native_implementation": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+        "readout_source": "3cbecfa1cc63c888c22c66724984334a3a2a90ae3b68989ff547cbef70a2b84c",
+        "original_backbone_and_both_heads_frozen": true
+      },
+      "variant": "mean_pool",
+      "val_macro_f1": 0.5493123945603315,
+      "best_epoch": 14,
+      "epochs_completed": 19
+    },
+    {
+      "identity": {
+        "model_sha256": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+        "seed": 42,
+        "epochs": 30,
+        "patience": 5,
+        "batch_size": 64,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "loss": "weighted CE, original inverse-sqrt Train class frequencies",
+        "dropout": 0.2,
+        "selection": "maximum full-Val positive-target macro F1; original baseline included",
+        "train_sampler_round": 0,
+        "train_data": "all 6764 actual positive Train targets, normal and abnormal context",
+        "native_implementation": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+        "readout_source": "3cbecfa1cc63c888c22c66724984334a3a2a90ae3b68989ff547cbef70a2b84c",
+        "original_backbone_and_both_heads_frozen": true
+      },
+      "variant": "attention",
+      "val_macro_f1": 0.60979034184449,
+      "best_epoch": 17,
+      "epochs_completed": 22
+    }
+  ],
+  "winner": "attention",
+  "winner_val_macro_f1": 0.60979034184449,
+  "original_modules_hash": "3eb3358e3d86bd0ce0532cc611e8c3ecbfba8322c271b717010516537abc3c8c",
+  "selected_without_test": true,
+  "original_checkpoint_sha256": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+  "selected_head_sha256": "174efc1c9682505ef82681aca9347424d92225ed0478c83c9d86e9d087952718"
+}

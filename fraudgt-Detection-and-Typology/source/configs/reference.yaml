@@ -1,0 +1,27 @@
+seed: 42
+source_timezone: UTC
+profile: reference
+sampling_backend: auto
+fanout: [50, 50]
+batch_size: 2048
+eval_batch_size: 2048
+device: auto
+precision: auto
+workers: auto
+benchmark_warmup: 5
+benchmark_steps: 20
+binary_epochs: 500
+binary_batches_per_epoch: 256
+binary_eval_period: 4
+accumulation: 8
+accumulation_rule: official
+warmup_epochs: 5
+typology_epochs: 30
+typology_patience: 5
+learning_rate: 0.001
+weight_decay: 0.00001
+gradient_clip: 1.0
+binary_threshold: 0.5
+checkpoint_steps: 500
+checkpoint_seconds: 600
+evaluation_shard_batches: 16

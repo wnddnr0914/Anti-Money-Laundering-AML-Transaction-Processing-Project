@@ -1,0 +1,39 @@
+{
+  "csv_sha256": "5b71ce2ea7b47fe6f19da1aa151776b04ec74560a852c2c077df91d20b8b4ef9",
+  "byte_size": 996168850,
+  "row_count": 9504852,
+  "node_count": 855460,
+  "header": [
+    "Time",
+    "Date",
+    "Sender_account",
+    "Receiver_account",
+    "Amount",
+    "Payment_currency",
+    "Received_currency",
+    "Sender_bank_location",
+    "Receiver_bank_location",
+    "Payment_type",
+    "Is_laundering",
+    "Laundering_type"
+  ],
+  "source_timezone": "UTC",
+  "parser_version": "samld-csv-v2",
+  "target_row_count": 9504852,
+  "history_rows": 0,
+  "history_sha256": null,
+  "history_header": [],
+  "kaggle_version": null,
+  "require_labels": true,
+  "time_source": [
+    "Date",
+    "Time"
+  ],
+  "event_time_storage": "UTC epoch seconds",
+  "availability_source": "available_at if provided, otherwise event_time",
+  "transaction_id_format": "TX_<csv_sha256>_<source_row:09d>",
+  "raw_metadata_local": "raw_transactions.parquet",
+  "raw_labels_local": "raw_labels.parquet",
+  "raw_local_row_number": "history source rows, followed by prediction source rows",
+  "accounts_local": "accounts.parquet"
+}

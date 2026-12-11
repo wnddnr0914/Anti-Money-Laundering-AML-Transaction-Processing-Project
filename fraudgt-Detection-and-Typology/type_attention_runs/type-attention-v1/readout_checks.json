@@ -1,0 +1,7 @@
+{
+  "loop_reference_equal": true,
+  "per_target_softmax_sum_one": true,
+  "batched_equals_separate_targets": true,
+  "empty_neighborhood_supported": true,
+  "finite_nonzero_context_and_attention_gradients": true
+}

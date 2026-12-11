@@ -1,0 +1,8 @@
+{
+  "cases": 8,
+  "captured_target_embeddings_bitwise_equal": true,
+  "detection_logits_before_after_bitwise_equal": true,
+  "all_original_modules_hash_unchanged": true,
+  "new_heads_initialized_to_original_type_predictions": true,
+  "real_optimizer_steps_only_on_new_heads": true
+}

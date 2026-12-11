@@ -1,0 +1,23 @@
+{
+  "identity": {
+    "model_sha256": "44d2807db0dcd5b12684fd9390f385e25324804ff49144627122dad21d25672a",
+    "seed": 42,
+    "epochs": 30,
+    "patience": 5,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "loss": "weighted CE, original inverse-sqrt Train class frequencies",
+    "dropout": 0.2,
+    "selection": "maximum full-Val positive-target macro F1; original baseline included",
+    "train_sampler_round": 0,
+    "train_data": "all 6764 actual positive Train targets, normal and abnormal context",
+    "native_implementation": "ea8fe206a7a0a3399e61dc9e7e2a45213a2411d4c5965558388fef41fe00f0f3",
+    "readout_source": "3cbecfa1cc63c888c22c66724984334a3a2a90ae3b68989ff547cbef70a2b84c",
+    "original_backbone_and_both_heads_frozen": true
+  },
+  "variant": "attention",
+  "val_macro_f1": 0.60979034184449,
+  "best_epoch": 17,
+  "epochs_completed": 22
+}
