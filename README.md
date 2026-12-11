@@ -10,7 +10,7 @@
 | --- | --- |
 | 과제 | 가천대학교 AI P-실무프로젝트 (1분반 2조) |
 | 수행 기간 | 2026.09.01 ~ 2026.12.21 |
-| 주제 구분 | 기업 수요 제안 주제: KB국민은행 금융AI1센터, *금융 이상 거래 탐지 및 자율 분석을 위한 멀티모달/지능형 AI 에이전트 시스템 구축* |
+| 주제 구분 | 기업 수요 제안 주제: KB국민은행 금융AI1센터, *금융 이상 거래 탐지 및 자율 분석을 위한 지능형 AI 에이전트 시스템 구축* |
 | 데이터 | 공개 데이터셋 [SAML-D](https://www.kaggle.com/datasets/berkanoztas/synthetic-transaction-monitoring-dataset-aml), [IBM AML (HI-Small)](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml) |
 
 ## 목차
