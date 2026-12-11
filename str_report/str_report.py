@@ -451,7 +451,9 @@ TOPICS = [  # (범주, 주제어, 미확인 사항에도 적용하는지)
         r"|탈세|뇌물|외화\s*도피|강도|절도|테러\s*자금|은닉|공범|공모|가담|차명|대포통장|피싱|운반책|인출책|깔때기|스머핑"
         r"|가장\s*거래|허위\s*(?:거래|계약|용역|매출)|조직적|짜고|빼돌|출처를\s*숨기"), True),
     ("동일 자금·자금 출처 단정", re.compile(
-        r"동일(?:한)?\s*(?:자금|돈)|같은\s*(?:자금|돈)|유래|재원|경유|통과시|빠져나[가갔간]"
+        r"동일(?:한)?\s*(?:자금|돈)|같은\s*(?:자금|돈)|유래|경유|통과시|빠져나[가갔간]"
+        # '재원'은 실제 보고서에서 확인할 대상을 가리키는 말로 흔히 쓰인다. 재원이 무엇이라고 못박은 표현만 본다.
+        r"|재원으로\s*(?:한|하여|삼|쓰|썼|사용|충당)|재원[은이]\s[^.,]{0,24}이다"
         r"|그대로\s*(?:다시\s*)?(?:전달|이체|송금|이전|이동|보내|보낸|보냈)"
         r"|받은\s*(?:돈|자금)으로|(?:송금|출금|이체)으로\s*이어|하나의\s*(?:자금\s*)?흐름"), True),
     # 미확인 사항은 확인할 자료를 나열하는 명사구라 이 범주를 적용하지 않는다.
@@ -464,7 +466,7 @@ LAW_NAME = re.compile(r"[가-힣]{2,}법(?=상|이|에|의|을|은|과|도|\s|[,
 NOT_LAW = ("사용법", "계산법", "분석법", "처리법", "대처법", "해결법")
 HEDGE = re.compile(
     r"여부|(?:인|는|은|을|일|던)지|가능성|개연성|(?:수|근거|자료|증거|정황|이유)\s*(?:는|가|도|은)?\s*없|않|아니|못|어렵"
-    r"|가설|의심|우려|확인(?!되|됐|된)|검토|대조|조회|요청|필요|판단할|살펴|알\s*수")
+    r"|가설|의심|우려|확인(?!되|됐|된)|검토|대조|조회|요청|필요|판단할|살펴|알\s*수|부족|불충분|미확인|불분명|불명확")
 CERTAIN = re.compile(r"틀림없|의심의\s*여지|명백|분명|확실")
 CLAUSE_END = re.compile(r"(?:었|았|였|했|됐|왔|났)(?:으며|고|으나|지만)\s|이며\s|이고\s|므로|때문|(?:이|여|라)서\s|니까")
 # 한글로 쓴 수치: 수사 뒤에 단위가 붙은 표현. 본문에는 숫자를 쓰지 않는다는 규칙을 한글 표기에도 적용한다.
@@ -480,7 +482,10 @@ SPELLED_NUMBER = re.compile(
     r"|[십백천만억]" + _MORE + r"\s+"
     r"|(?:두|세|네|다섯|여섯|일곱|여덟|아홉|열|스물|스무|서른|마흔|쉰|예순|일흔|여든|아흔)(?:한|두|세|네|다섯|여섯|일곱|여덟|아홉)?\s*여?\s*)"
     + _UNIT + _AFTER_UNIT + ")")
-INCOMING_WORD = re.compile(r"입금|(?:자금|돈)을\s*받|들어[온왔오]|유입")
+# '대상 거래 전', '대상 송금 이후'처럼 기준 시점으로만 쓴 경우는 대상 거래에 대한 서술로 보지 않는다.
+TARGET_CLAIM = re.compile(r"대상\s*(?:거래|송금)(?!\s*(?:전|이전|직전|이후|직후|후|뒤|당시|시점|보다|까지|부터))")
+PRIOR_INCOMING = re.compile(r"(?:선행|이전|앞선)\s*입금")
+OTHER_PARTY = re.compile(r"거래처|상대|수취|송금인|지급인|다른")
 
 
 def _sentences(text):
@@ -502,7 +507,8 @@ def asserted_categories(text, *, unknown=False):
         for label, terms, in_unknowns in TOPICS:
             if unknown and not in_unknowns:
                 continue
-            if any(_asserted(sentence, match.end()) for match in terms.finditer(sentence)):
+            # 주제어 표현 안에 유보가 들어 있는 경우("재원은 미확인이다")도 보도록 주제어 시작부터 살핀다.
+            if any(_asserted(sentence, match.start()) for match in terms.finditer(sentence)):
                 found.append(label)
         if not unknown and any(not match.group().endswith(NOT_LAW) and _asserted(sentence, match.end())
                                for match in LAW_NAME.finditer(sentence)):
@@ -511,17 +517,21 @@ def asserted_categories(text, *, unknown=False):
 
 
 def unsupported_incoming(text, facts):
-    """제공된 내역에 선행 입금이 없는 계좌에 입금이 있었다고 쓴 문장이 있으면 그 계좌의 역할을 반환한다."""
+    """제공된 내역에 선행 입금이 없는 계좌의 선행 입금을 직접 서술한 문장이 있으면 그 계좌의 역할을 반환한다.
+
+    계좌 바로 뒤에 '선행 입금'이 오는 표현만 본다. 거래처가 받은 입금이나 대상 입금처럼 누가 받은 입금인지
+    문장 의미로 갈리는 경우는 코드로 판단하지 않는다(실제 보고서에서 정상 문장을 반려한 사례가 있었다).
+    """
     roles = []
     for role, key in (("송신", "incoming_count"), ("수신", "incoming_receiver_count")):
         if facts.get(key, {}).get("value", "0") != "0":
             continue
         for sentence in _sentences(text):
-            # '송신 계좌와 다른 계좌'처럼 비교 대상으로만 언급한 경우는 제외하고, 그 계좌가 주체인 표현만 본다.
             for mention in re.finditer(role + r"\s*계좌(?:에는|에(?!서)|로(?!부터)|의|는|가|도)", sentence):
-                word = INCOMING_WORD.search(sentence, mention.end())
+                word = PRIOR_INCOMING.search(sentence, mention.end())
                 between = sentence[mention.end():word.start()] if word else ""
-                if word and not CLAUSE_END.search(between) and _asserted(sentence, word.end()):
+                if (word and len(between) <= 12 and not OTHER_PARTY.search(between)
+                        and not CLAUSE_END.search(between) and _asserted(sentence, word.end())):
                     roles.append(role)
     return list(dict.fromkeys(roles))
 
@@ -589,7 +599,7 @@ def verify_draft(data: ReportInput, facts: dict, draft: OpinionDraft) -> list[st
                 errors.append(f"추가 검토 사유가 제공된 내역에 없는 {role} 계좌 선행 입금을 사실처럼 썼습니다.")
             # 문장이 가리키는 대상과 인용한 근거 거래가 이어져야 한다.
             cited_edges = [t for t in data.subgraph.edges if t.id in cited]
-            if re.search(r"대상\s*(?:거래|송금)", stmt.text) and data.target_transaction_id not in cited:
+            if TARGET_CLAIM.search(stmt.text) and data.target_transaction_id not in cited:
                 errors.append("대상 거래를 언급한 추가 검토 사유가 대상 거래를 근거로 인용하지 않았습니다.")
             for role, account in (("송신", data.target_transaction.sender_account),
                                   ("수신", data.target_transaction.receiver_account)):
@@ -599,7 +609,9 @@ def verify_draft(data: ReportInput, facts: dict, draft: OpinionDraft) -> list[st
         errors.append("미확인 사항에 직접 쓴 숫자 또는 참조가 있음")
     if any(SPELLED_NUMBER.search(item) for item in draft.unknowns):
         errors.append("미확인 사항에 한글로 쓴 수치가 있습니다. 수치는 계산된 사실로만 표시합니다.")
-    for label in dict.fromkeys(label for item in draft.unknowns for label in asserted_categories(item, unknown=True)):
+    # 미확인 사항은 확인할 자료를 나열한 명사구가 대부분이므로, 서술문으로 끝나는 항목만 단정 검사를 한다.
+    stated = [item for item in draft.unknowns if re.search(r"다[.!]?\s*$", item)]
+    for label in dict.fromkeys(label for item in stated for label in asserted_categories(item, unknown=True)):
         errors.append(f"미확인 사항에 {label} 표현이 있습니다. 확인할 사항이나 가설로 서술하세요.")
     return errors
 
@@ -800,6 +812,10 @@ def render_report(data, facts, draft, *, as_html=False):
         scope += f" · 송신 계좌 이전 입금 조회 완료 ({graph.analysis_start.isoformat(sep=' ')}부터 대상 송금 직전까지)"
     elif "incoming_count" not in facts:
         scope += " · 송신 계좌 이전 입금 이력 미확인"
+    # 수신 계좌는 조회 완료 여부를 전달받지 않는다. 제공 범위에 선행 입금이 없으면 없다고 단정하지 않고 한계를 밝힌다.
+    target = data.target_transaction
+    if target.receiver_account != target.sender_account and "incoming_receiver_count" not in facts:
+        scope += " · 수신 계좌 이전 입금 이력 미확인"
     warnings = input_warnings(data)
     fact_rows = [[f["label"], f["display"], ", ".join(f["evidence_ids"]) or "제공 범위 내 집계"]
                  for key, f in facts.items() if key.startswith("incoming_") or key == "gap_seconds"]
@@ -989,8 +1005,12 @@ def generate_report(input_data, *, writer, max_rewrites=0, mode="llm", judge=Non
 def target_only_draft(data, facts, errors):
     review = ReviewOpinion(
         review_reasons=[ReviewReason(evidence_ids=[data.target_transaction_id],
-                        text="대상 송금의 경위를 검토하려면 선행 거래 내역과 지급 목적을 확인할 자료가 필요하다.")],
-        unknowns=["송금 직전까지의 거래 내역과 조회 범위", "지급 목적을 확인할 증빙"],
+                        text="제공된 내역에는 대상 송금만 있어 송신 계좌가 이 금액을 어떻게 마련했는지와 "
+                             "수신 계좌와의 거래 관계를 판단할 수 없다. 통상적인 대금 지급인지 확인하려면 "
+                             "송신 계좌의 대상 송금 전 입출금 원장과 수신인과의 계약서나 청구서를 대조해야 한다.")],
+        unknowns=["송신 계좌의 대상 송금 전 입출금 원장과 조회 기간",
+                  "수신 계좌의 과거 입금 내역",
+                  "송신인과 수신인의 거래 관계와 지급 근거를 보여 주는 계약서나 청구서"],
     )
     return assemble_opinion(facts, review)
 

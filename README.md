@@ -119,7 +119,7 @@ LLM이 숫자와 근거를 직접 쓰지 않도록 **계산 · 작성 · 검증*
 - 출력은 금융정보분석원 별지 서식을 참고한 HTML 보고서이며, 일부 거래 생략이나 이전 입금 이력 미확인 같은 **조회 한계를 자동으로 표시**합니다.
 - 대상 거래만 주어진 경우에는 LLM을 호출하지 않고, 확인할 자료를 명시한 고정 문구로 초안을 만듭니다.
 
-📁 [`str_report/`](str_report/) · [생성 예시](str_report/str_report_example.png)
+📁 [`str_report/`](str_report/) · [생성 예시](str_report/str_report_example.png) · [알럿 50건 평가 결과 및 재현 방법](str_report/evaluation/README.md)
 
 ### 4. 이상거래 탐지 대시보드 (Streamlit)
 
