@@ -1,0 +1,22 @@
+{
+  "files_sha256": {
+    ".gitignore": "327b28a5a01846cf5e8f37ab2a35b2b79ab44a16c7621bda3d3bdb7a72aa07a5",
+    "export_api_compat.py": "a86e1e8441a1f13baeb398d163bdd254e28dbdb58effef0cfdd056f6dfa02df7",
+    "prepare_bundle.py": "68e37d729ee686b7900d2d28a560bbfbef922f4bc1c07ffc06bf9e8a02ff5ff7",
+    "README.md": "dd03460653cdc9959bf4141e2b3741ccedd7386d14253249bbdf3a1e3db69ab6",
+    "requirements.txt": "d403c1531f1ac150dbaf7f0be38237ec5ccf2dff3ad176f3908f21a8fb207089",
+    "strict_grad.py": "e111d94bc90cdfe27f2ec3e9621141dacc06d175007c2c84e7061483a7751890",
+    "source/src/multi_fraudgt/cli.py": "24d101054a1bc6e2ee1c00c111aa6e965b48006d0fbeb4db2be0164e32e88287",
+    "source/src/multi_fraudgt/config.py": "b3a9a47f57090a61126cbee183f7166e28894ca7f2db98a199de447d23711ee2",
+    "source/src/multi_fraudgt/data.py": "f128dbb0645789aeac83ce0eee392163924e910919e4285a366bbfa4f4daffe8",
+    "source/src/multi_fraudgt/evaluation.py": "be5bf44af41ab81a1f609d1b6212a4748110509950d4cd1bf16f8e15182c0518",
+    "source/src/multi_fraudgt/model.py": "2b419ecb8120896fd5d3262d71ef28d8ec888e1b24c4fa7b3926520cfa2c8a56",
+    "source/src/multi_fraudgt/runtime.py": "1bc9d2643fbe756074e1c5e5e304f2f4d4d56dc8528c0625bd251a86af68f492",
+    "source/src/multi_fraudgt/sampling.py": "c00a956ec5713fc13af8ca5b162a06815069679ea86a24d22e0e2cc1548e650e",
+    "source/src/multi_fraudgt/storage.py": "37ca8f7e7a7b194caf648b2170b9c3825c941ab198ff02ce8d630b766d388485",
+    "source/src/multi_fraudgt/training.py": "aa4c8444edb37e284af790c9d85e0d9f80c4247da7d09b278c7630a2405cd747",
+    "source/src/multi_fraudgt/__init__.py": "38505fcdd76b87d1804eba1285f7e561965535ca2187b9e31bc53a55a68f1689",
+    "vendor/explain_message.py": "09591d54dfe40dcb14b4a890b84797ed063c7fedbfc49e495f893f89ce872610"
+  },
+  "explanation_code_unchanged": true
+}

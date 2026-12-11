@@ -1,0 +1,8 @@
+torch==2.8.0
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==23.0.1
+PyYAML==6.0.3
+psutil==7.2.2
+tzdata==2026.6
+torch-geometric==2.8.1
