@@ -1,5 +1,9 @@
 # Multi-FraudGT on SAML-D
 
+Part 1·2는 탐지 피처 5종을 비교합니다. 선택 사항인 [Part 3](RUNBOOK.md#part3)은 완료된 B5를 동결하고 자금세탁 유형 17종을 분류하는 헤드만 학습합니다.
+
+## Part 1·2 탐지 실험
+
 IBM AML `HI-Small` 데이터로 실험한 Multi-FraudGT Part 1(M, B5, V)과 Part 2(T, MVT) 코드를
 [SAML-D](https://www.kaggle.com/datasets/berkanoztas/synthetic-transaction-monitoring-dataset-aml) 데이터셋에서도 돌릴 수 있게 한 버전입니다.
 
@@ -11,9 +15,11 @@ CSV 헤더를 보고 형식을 자동으로 판별하므로 HI-Small CSV도 예�
 ```
 part1-code/     Part 1 패키지 (fraudgt)       ← 원래 노트북에 base64로 들어 있던 코드
 part2-code/     Part 2 패키지 (fraudgt_part2)
+part3-code/     B5 유형 분류 학습과 평가 (Part 1 필요)
 notebooks/
   Multi_FraudGT_SAML_D_Part1.ipynb
   FraudGT_SAML_D_Part2.ipynb
+  FraudGT_SAML_D_Part3.ipynb
 ```
 
 ## 컬럼 매핑
@@ -32,7 +38,7 @@ notebooks/
 
 - SAML-D에는 은행 ID가 없고 계좌 번호가 전역 고유값이므로 계좌 키의 은행 부분은 빈 문자열입니다.
 - SAML-D는 금액 컬럼이 하나라서 `Amount`를 받은 금액과 보낸 금액 양쪽에 씁니다.
-- `Sender_bank_location`, `Receiver_bank_location`, `Laundering_type`은 원래 모델에 대응하는 입력이 없어 읽지 않습니다. 특히 `Laundering_type`은 정답 정보를 담고 있어 입력으로 쓰면 안 됩니다.
+- Part 1·2는 `Sender_bank_location`, `Receiver_bank_location`, `Laundering_type`을 읽지 않습니다. Part 3은 `Laundering_type`을 정답으로만 사용합니다.
 
 수정된 파일: `part1-code/fraudgt/data.py`, `part1-code/fraudgt/cli.py`(메타데이터 문구 2곳), `part2-code/fraudgt_part2/data.py`.
 
