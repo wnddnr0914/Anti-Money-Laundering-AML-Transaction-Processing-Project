@@ -1,0 +1,37 @@
+upstream: upstream-small-hi-multi.yaml
+variants:
+  M: {motif: true, vertex: false}
+  B5: {motif: false, vertex: false}
+  V: {motif: false, vertex: true}
+overrides:
+  wandb: {use: false}
+  train:
+    sampler: causal_disjoint
+  val:
+    sampler: causal_disjoint
+  optim:
+    clip_grad_norm_value: 1.0
+experiment:
+  split_percent: [70, 15, 15]
+  threshold: 0.5
+  precision: fp32
+  optimizer_groups: upstream_iterator
+  accumulation_boundary: upstream_one_based_plus_one
+  checkpoint_seconds: 900
+  checkpoint_steps: 100
+  scatter_hours: 6
+  cycle_hours: 24
+  simple_cycle_max: 10
+  vertex_hours: 24
+  scatter_bins: [2, 3, 4, 5, 10]
+  temporal_cycle_bins: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  simple_cycle_bins: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+smoke_overrides:
+  train:
+    batch_size: 4
+    iter_per_epoch: 8
+  val:
+    iter_per_epoch: 8
+  optim:
+    max_epoch: 2
+

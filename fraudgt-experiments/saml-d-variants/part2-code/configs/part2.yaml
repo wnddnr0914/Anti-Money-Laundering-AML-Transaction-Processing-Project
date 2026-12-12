@@ -1,0 +1,23 @@
+inherits: upstream-small-hi-multi.yaml
+upstream_commit: f88db9dc003a6f521a90631c4741541686043119
+variants: [T, MVT]
+time_dim: 16
+threshold: 0.5
+eval_period: 10
+early_stopping_patience_epochs: 100
+checkpoint:
+  period_epochs: 10
+  period_steps: 100
+  period_seconds: 900
+runtime:
+  profile: true
+  require_extensions: false
+  warmup_batches: 3
+  measured_batches: 10
+smoke:
+  epochs: 2
+  batch_size: 4
+  train_batches: 8
+  val_batches: 4
+  fanouts: [4, 4]
+  warmup_epochs: 1
