@@ -19,6 +19,7 @@
 - [시스템 구성](#시스템-구성)
 - [주요 구성 요소](#주요-구성-요소)
 - [성능 검증 결과](#성능-검증-결과)
+  - [이상거래 유형 분류 (SAML-D)](#이상거래-유형-분류-saml-d)
 - [레포지터리 구성](#레포지터리-구성)
 - [기술 스택](#기술-스택)
 - [팀 구성](#팀-구성)
@@ -40,6 +41,7 @@
 | 구분 | 내용 | 결과 |
 | --- | --- | --- |
 | **이상거래 탐지 (GNN)** | 시계열 모델 → Multi-FraudGT 전환, 모티프(M)·계좌 통계(V)·상대 시간(T) 피처를 확장한 5개 모델 확률 앙상블 | IBM HI-Small F1 **78.36%** (기준 B5 대비 **+3.21%p**), AP 75.47% (+1.39%p), 오탐 **97건 감소** (318 → 221) |
+| **이상거래 유형 분류** | GNN과 탐지기를 고정하고 주변 거래에 Attention을 적용해 17개 유형 분류 | SAML-D Macro-F1 **54.02% → 60.02%** (+5.99%p), 정확도 **68.89% → 73.25%** (+4.36%p) |
 | **판단 근거 설명 (XAI)** | GNNExplainer 대비 정량 비교 후 Gradient 기반 GRAD 채택, 주변 거래별 0~1 상대 중요도 산출 | 대상 거래별 평균 ROC-AUC **0.6122 → 0.8003** (+0.1881) |
 | **STR 초안 생성 (LangGraph)** | Python 사실 계산 · LLM 의견 작성 · 규칙 기반 검증 노드 분리 | 집계 근거 추적 성공률 **100%** (단일 LLM 81.1% 대비 +18.9%p), 오류 초안 반려율 **100%** (376/376건) |
 | **대시보드** | 기간별 현황, 경보 목록, 거래망·XAI 근거, STR 초안 Export를 하나의 화면에 통합 | Streamlit + Cytoscape.js |
@@ -97,6 +99,12 @@ flowchart LR
 
 📁 [`fraudgt-Detection-and-Typology/`](fraudgt-Detection-and-Typology/) · [`fraudgt-experiments/`](fraudgt-experiments/)
 
+#### 이상거래 유형 분류 방식 (SAML-D)
+
+기본 MLP는 GNN이 만든 대상 거래의 표현을 입력받습니다. Attention 분류기는 대상 거래를 질의(Query)로 사용해 주변 거래마다 가중치를 계산합니다. 4개 헤드가 주변 거래 정보를 각각 가중 평균하고, 이 결과를 대상 거래 표현과 결합해 17개 유형별 점수를 계산합니다.
+
+GNN과 이진 탐지기의 가중치를 고정하고 실제 이상거래 6,764건으로 유형 분류기를 학습했습니다. 검증셋의 Macro-F1이 가장 높은 Attention 모델을 선택했습니다. 이 과정에서 이진 탐지 점수는 그대로 유지됐습니다.
+
 ### 2. 주변 거래 중요도 설명 (XAI · GRAD)
 
 - 학습된 모델을 고정한 채, 대상 거래의 예측 손실이 **주변 거래 연결 마스크**에 얼마나 민감한지 gradient로 계산합니다. 절댓값을 대상별 최댓값으로 정규화해 0~1 상대 중요도를 만듭니다.
@@ -147,7 +155,7 @@ LLM이 숫자와 근거를 직접 쓰지 않도록 **계산 · 작성 · 검증*
 | IBM HI-Small | GRU | 74.14% | 57.66% | 64.86% | 62.81% |
 | IBM HI-Small | LSTM | 69.30% | 44.39% | 54.12% | 47.51% |
 
-**Multi-FraudGT on SAML-D**: 테스트 1,425,728건에서 이진 탐지 F1 99.97%, AP 100.00%를 기록했습니다(이상거래 1,697건 전부 적발, 오탐 1건). 17종 유형 분류까지 포함한 end-to-end macro-F1은 53.99%입니다. 이진 탐지 성능이 상한에 가까워 피처 추가 효과를 가리기 어려웠기 때문에, IBM HI-Small로 후속 검증을 진행했습니다.
+**Multi-FraudGT on SAML-D**: 테스트 1,425,728건에서 이진 탐지 F1 99.97%, AP 100.00%를 기록했습니다(이상거래 1,697건 전부 적발, 오탐 1건). [기존 실험](fraudgt-experiments/saml-d/results/samld-multi-fraudgt-strict-001/evaluation/test_metrics.json)에서 탐지 오류까지 반영한 17종 유형 분류의 end-to-end Macro-F1은 53.99%입니다. 이진 탐지 성능이 상한에 가까워 피처 추가 효과를 가리기 어려웠기 때문에, IBM HI-Small로 후속 검증을 진행했습니다.
 
 **Multi-FraudGT on IBM HI-Small** (테스트 761,639건, 이상거래 1,561건, 임계값 0.5)
 
@@ -173,6 +181,45 @@ LLM이 숫자와 근거를 직접 쓰지 않도록 **계산 · 작성 · 검증*
 ![Small-HI 26개 앙상블 조합](docs/images/smallhi_ensemble_26_combinations.png)
 
 </details>
+
+### 이상거래 유형 분류 (SAML-D)
+
+SAML-D 테스트셋에서 **실제 이상거래 1,697건**을 대상으로 17개 유형 중 정답을 맞혔는지 평가했습니다. 같은 실험에서 기존 MLP와 Attention 분류기를 비교했습니다. Macro-F1은 각 유형의 F1을 거래 건수와 관계없이 동일한 비중으로 평균한 값입니다.
+
+| 지표 | 기본 MLP | Attention | 변화 |
+| --- | ---: | ---: | ---: |
+| 유형을 맞힌 거래 | 1,169건 | **1,243건** | **+74건** |
+| 정확도 | 68.89% | **73.25%** | **+4.36%p** |
+| Macro-F1 | 54.02% | **60.02%** | **+5.99%p** |
+
+변화량은 반올림 전 수치로 계산했습니다. 17개 유형 중 12개에서 F1이 올랐고 4개에서 하락했으며 1개는 동일했습니다. 개선 폭이 가장 큰 유형은 `Scatter-Gather`(+15.56%p)와 `Fan_Out`(+15.46%p)이었습니다.
+
+<details>
+<summary>17개 유형별 F1 비교</summary>
+
+| 유형 | 실제 거래 수 | 기본 MLP | Attention | 변화 |
+| --- | ---: | ---: | ---: | ---: |
+| `Behavioural_Change_1` | 62 | 69.23% | 64.71% | -4.52%p |
+| `Behavioural_Change_2` | 62 | 77.78% | 75.34% | -2.44%p |
+| `Bipartite` | 26 | 14.29% | 18.35% | +4.06%p |
+| `Cash_Withdrawal` | 241 | 94.51% | 98.95% | +4.44%p |
+| `Cycle` | 49 | 41.22% | 56.12% | +14.89%p |
+| `Deposit-Send` | 163 | 80.24% | 94.67% | +14.44%p |
+| `Fan_In` | 36 | 34.92% | 40.00% | +5.08%p |
+| `Fan_Out` | 58 | 5.97% | 21.43% | +15.46%p |
+| `Gather-Scatter` | 82 | 20.00% | 34.86% | +14.86%p |
+| `Layered_Fan_In` | 88 | 36.53% | 35.74% | -0.78%p |
+| `Layered_Fan_Out` | 100 | 40.00% | 55.07% | +15.07%p |
+| `Over-Invoicing` | 7 | 92.31% | 92.31% | 0.00%p |
+| `Scatter-Gather` | 46 | 16.87% | 32.43% | +15.56%p |
+| `Single_large` | 34 | 89.86% | 92.75% | +2.90%p |
+| `Smurfing` | 152 | 97.67% | 97.64% | -0.03%p |
+| `Stacked Bipartite` | 128 | 10.46% | 11.27% | +0.81%p |
+| `Structuring` | 363 | 96.52% | 98.63% | +2.10%p |
+
+</details>
+
+[유형 분류 구현](fraudgt-Detection-and-Typology/frozen_type_attention.py) · [검증셋 모델 선택 결과](fraudgt-Detection-and-Typology/type_attention_runs/type-attention-v1/selection.json) · [테스트 비교 결과](fraudgt-Detection-and-Typology/type_attention_runs/type-attention-v1/test_metrics.json)
 
 ### XAI (GNNExplainer vs GRAD)
 
